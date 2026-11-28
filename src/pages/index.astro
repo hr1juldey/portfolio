@@ -147,6 +147,37 @@ footer .mono a:hover{color:var(--ink)}
   <div class="note">
     <div class="hg">
       <div>
+        <span class="n">DRISHYAM · RECEIPT DECISION MODEL · SHIPPED</span>
+        <h3>It looks at a receipt once, then answers anything.</h3>
+        <p>A 270M-parameter verification model. First version: a <b>coin flip at 51.25%</b>,
+        <span class="r">the balance “cure” scored 49.91% by learning to always say no</span> — the current
+        champion reads a receipt once, caches 256 vectors, and measures <b>95.89% with ECE 0.0203</b>
+        on the official 400-receipt pool. Six minutes of training on one RTX 3060. Every failure is
+        published in the ledger, and the computation is walkable in 3D at drishyam.vercel.app.</p>
+        <div class="readout">
+          <span><i>acc</i><b>95.89%</b></span>
+          <span><i>auc</i><b>0.9878</b></span>
+          <span><i>ece</i><b>0.0203</b></span>
+          <span><i>train</i><b>6 min</b></span>
+          <span><i>cache</i><b>3.81×</b></span>
+        </div>
+        <div class="acts">
+          <a href="https://drishyam.vercel.app" target="_blank" rel="noopener">live walkthrough ↗</a>
+          <a href="https://huggingface.co/datasets/riju279/sroie-verification-v1" target="_blank" rel="noopener">benchmark (rows, not images) ↗</a>
+          <a href="https://github.com/hr1juldey/drishyam-1" target="_blank" rel="noopener">source + ledger ↗</a>
+        </div>
+      </div>
+      <div class="graph">
+        <svg viewBox="0 0 150 170" aria-hidden="true">
+          <path d="M 20 150 C 60 150 40 96 78 92 L 78 30 M 20 60 C 50 62 30 120 78 96 L 130 92" />
+          <circle cx="20" cy="150" r="3.5"/><circle cx="20" cy="60" r="3"/>
+          <circle cx="78" cy="30" r="4"/><circle cx="78" cy="94" r="5"/><circle cx="130" cy="92" r="3.5"/>
+        </svg>
+        <div class="gcap">one look, cached,<br>then many verdicts</div>
+      </div>
+    </div>
+    <div class="hg">
+      <div>
         <span class="n">HISTOGATE · STAIN-INVARIANT TISSUE CLASSIFIER · SHIPPED</span>
         <h3>It declines tissue it doesn't recognize.</h3>
         <p>A 9-class colorectal H&amp;E classifier. First version: <b>97% on its own data</b>,

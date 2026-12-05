@@ -121,6 +121,7 @@ a:hover{color:var(--accent-hover)}
 .header-nav{display:flex;gap:4px;margin-left:auto}
 .header-nav a{
   color:var(--header-fg);font-weight:500;padding:5px 10px;border-radius:6px;font-size:14px;
+  display:inline-flex;align-items:center;gap:4px;
   transition:background .12s ease,color .12s ease;
 }
 .header-nav a:hover{color:#fff;background:#ffffff14}
@@ -148,11 +149,11 @@ a:hover{color:var(--accent-hover)}
 
 /* ---------- profile sidebar ---------- */
 .sidebar .avatar{
-  width:260px;height:260px;border-radius:50%;object-fit:cover;
+  width:296px;height:296px;border-radius:50%;object-fit:cover;
   border:1px solid var(--border-muted);display:block;
   box-shadow:0 1px 2px rgba(0,0,0,.04);
 }
-@media(max-width:1010px){.sidebar .avatar{width:200px;height:200px}}
+@media(max-width:1010px){.sidebar .avatar{width:160px;height:160px}}
 .sidebar h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:16px}
 .sidebar .login{font-size:20px;font-weight:300;color:var(--fg-muted);line-height:24px;margin-top:2px}
 .sidebar .bio{margin-top:16px;font-size:16px;color:var(--fg);line-height:1.5;max-width:260px}
@@ -271,11 +272,12 @@ a:hover{color:var(--accent-hover)}
 .readme-head .path{font-size:14px}
 .readme-head .path b{font-weight:600}
 .markdown-body{padding:32px;max-width:920px}
-@media(max-width:680px){.markdown-body{padding:20px}}
+.markdown-body p:not(.contact),.markdown-body ul{max-width:720px}
+@media(max-width:680px){.markdown-body{padding:20px}.markdown-body p:not(.contact),.markdown-body ul{max-width:none}}
 .markdown-body p{margin:0 0 16px;font-size:16px;line-height:1.6}
 .markdown-body h2{
-  font-size:16px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--border);
-  margin:28px 0 16px;
+  font-size:24px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid var(--border);
+  margin:1.5em 0 16px;
 }
 .markdown-body table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px;font-size:14px}
 .markdown-body th,.markdown-body td{border:1px solid var(--border);padding:6px 13px;text-align:left;vertical-align:top}
@@ -324,7 +326,9 @@ a:hover{color:var(--accent-hover)}
     <nav class="header-nav" aria-label="Global">
       <a href="https://github.com/pulls" target="_blank" rel="noopener">Pull requests</a>
       <a href="https://github.com/issues" target="_blank" rel="noopener">Issues</a>
-      <a href="https://huggingface.co/riju279" target="_blank" rel="noopener">Hugging Face ↗</a>
+      <a href="https://huggingface.co/riju279" target="_blank" rel="noopener">Hugging Face
+        <svg class="octicon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H3.75A.25.25 0 0 0 3.5 3.75v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5A1.75 1.75 0 0 1 3.75 2Zm6.5-1h4a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-1.5 0V3.56L8.53 8.28a.75.75 0 0 1-1.06-1.06l4.72-4.72h-2.19a.75.75 0 0 1 0-1.5Z"/></svg>
+      </a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">
@@ -347,7 +351,9 @@ a:hover{color:var(--accent-hover)}
       <p class="bio">AI engineer — agent infra in production; small-model decision engines. 6 upstream PRs merged (HF, Nous, others).</p>
       <div class="badges">
         <img src="https://img.shields.io/badge/Python-production%20daily-3776AB?logo=python&logoColor=white" alt="Python: production daily" />
-        <img src="https://img.shields.io/badge/TypeScript-13%20open%20PRs-3178C6?logo=typescript&logoColor=white" alt="TypeScript: 13 open PRs" />
+        <a href="https://github.com/pulls?q=is%3Apr+author%3Ahr1juldey+repo%3Atrailhq%2FTrail-Code" title="13 open Trail-Code PRs">
+          <img src="https://img.shields.io/badge/TypeScript-13%20open%20PRs-3178C6?logo=typescript&logoColor=white" alt="TypeScript: 13 open PRs" />
+        </a>
         <img src="https://img.shields.io/badge/MCP-in%20production-8A2BE2" alt="MCP: in production" />
         <img src="https://img.shields.io/badge/LLM%20systems-agent%20infra-FF6F00" alt="LLM systems: agent infra" />
         <img src="https://img.shields.io/badge/location-Thane%2C%20India%20%C2%B7%20remote-success" alt="Location: Thane, India · remote" />
@@ -549,8 +555,8 @@ a:hover{color:var(--accent-hover)}
             <li><strong>huggingface/hf-mcp-server</strong> — <a href="https://github.com/huggingface/hf-mcp-server/pull/290">PR #290</a> <strong>merged</strong>: path-traversal hardening and upstream-failure classification.</li>
             <li><strong>NousResearch/hermes-agent</strong> — <a href="https://github.com/NousResearch/hermes-agent/pull/162167">PR #162167</a> <strong>merged</strong>: netrc credential redaction and escaped-password handling, landed via a 14-commit salvage; four more in review (desktop idle-exit, credential-shape masking, plugin vision files).</li>
             <li><strong>svs/compos</strong> — <a href="https://github.com/svs/compos/pull/19">PR #19</a>, <a href="https://github.com/svs/compos/pull/20">PR #20</a> <strong>merged</strong>: connector reporting, hotload daemon stability.</li>
-            <li><strong>CharMorph</strong> — <a href="https://github.com/seenbuklee/CharMorph/pull/2">PR #2</a> <strong>merged</strong>: hair-fitting crash on Blender 5.x from NumPy 2's NEP-50 uint8 wraparound. Found it rigging characters on 5.2 daily, fixed it in the library.</li>
-            <li><strong>In review:</strong> 13 Trail-Code PRs (MCP tool matching, search, guards — each tied to a filed issue), <a href="https://github.com/huggingface/tau/pull/817">tau #817</a>, <a href="https://github.com/svs/compos/pull/22">compos #22</a>.</li>
+            <li><strong>CharMorph</strong> — <a href="https://github.com/seenbuklee/CharMorph/pull/2">PR #2</a> <strong>merged</strong>: hair-fitting crash on 5.x from NumPy 2's NEP-50 uint8 wraparound. Found it rigging characters on 5.2 daily, fixed it in the library.</li>
+            <li><strong>In review:</strong> <a href="https://github.com/pulls?q=is%3Apr+author%3Ahr1juldey+repo%3Atrailhq%2FTrail-Code">13 Trail-Code PRs</a> (MCP tool matching, search, guards — each tied to a filed issue), <a href="https://github.com/huggingface/tau/pull/817">tau #817</a>, <a href="https://github.com/svs/compos/pull/22">compos #22</a>.</li>
           </ul>
 
           <h2>Background</h2>

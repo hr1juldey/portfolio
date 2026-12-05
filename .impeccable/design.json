@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T04:45:56Z",
+  "title": "Design System: hr1juldey portfolio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "darkValue": "#0d1117",
+        "tonalRamp": [
+          "oklch(15% 0.002 89.9)",
+          "oklch(26% 0.002 89.9)",
+          "oklch(38% 0.002 89.9)",
+          "oklch(49% 0.002 89.9)",
+          "oklch(61% 0.002 89.9)",
+          "oklch(72% 0.002 89.9)",
+          "oklch(84% 0.002 89.9)",
+          "oklch(95% 0.002 89.9)"
+        ]
+      },
+      "canvas-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Wash",
+        "canonical": "#f6f8fa",
+        "darkValue": "#161b22",
+        "tonalRamp": [
+          "oklch(15% 0.002 247.9)",
+          "oklch(26% 0.002 247.9)",
+          "oklch(38% 0.002 247.9)",
+          "oklch(49% 0.002 247.9)",
+          "oklch(61% 0.002 247.9)",
+          "oklch(72% 0.002 247.9)",
+          "oklch(84% 0.002 247.9)",
+          "oklch(95% 0.002 247.9)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#d0d7de",
+        "darkValue": "#30363d",
+        "tonalRamp": [
+          "oklch(15% 0.006 248.0)",
+          "oklch(26% 0.008 248.0)",
+          "oklch(38% 0.01 248.0)",
+          "oklch(49% 0.011 248.0)",
+          "oklch(61% 0.011 248.0)",
+          "oklch(72% 0.01 248.0)",
+          "oklch(84% 0.008 248.0)",
+          "oklch(95% 0.006 248.0)"
+        ]
+      },
+      "border-muted": {
+        "role": "neutral",
+        "displayName": "Muted Hairline",
+        "canonical": "#d8dee4",
+        "darkValue": "#21262d",
+        "tonalRamp": [
+          "oklch(15% 0.005 247.9)",
+          "oklch(26% 0.007 247.9)",
+          "oklch(38% 0.008 247.9)",
+          "oklch(49% 0.01 247.9)",
+          "oklch(61% 0.01 247.9)",
+          "oklch(72% 0.008 247.9)",
+          "oklch(84% 0.007 247.9)",
+          "oklch(95% 0.005 247.9)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Primer Ink",
+        "canonical": "#1f2328",
+        "darkValue": "#e6edf3",
+        "tonalRamp": [
+          "oklch(15% 0.005 254.0)",
+          "oklch(26% 0.007 254.0)",
+          "oklch(38% 0.009 254.0)",
+          "oklch(49% 0.01 254.0)",
+          "oklch(61% 0.01 254.0)",
+          "oklch(72% 0.009 254.0)",
+          "oklch(84% 0.007 254.0)",
+          "oklch(95% 0.005 254.0)"
+        ]
+      },
+      "fg-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#59636e",
+        "darkValue": "#8b949e",
+        "tonalRamp": [
+          "oklch(15% 0.011 250.8)",
+          "oklch(26% 0.014 250.8)",
+          "oklch(38% 0.017 250.8)",
+          "oklch(49% 0.02 250.8)",
+          "oklch(61% 0.02 250.8)",
+          "oklch(72% 0.017 250.8)",
+          "oklch(84% 0.014 250.8)",
+          "oklch(95% 0.011 250.8)"
+        ]
+      },
+      "fg-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Ink",
+        "canonical": "#818b98",
+        "darkValue": "#6e7681",
+        "tonalRamp": [
+          "oklch(15% 0.011 255.0)",
+          "oklch(26% 0.014 255.0)",
+          "oklch(38% 0.018 255.0)",
+          "oklch(49% 0.021 255.0)",
+          "oklch(61% 0.021 255.0)",
+          "oklch(72% 0.018 255.0)",
+          "oklch(84% 0.014 255.0)",
+          "oklch(95% 0.011 255.0)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Primer Link Blue",
+        "canonical": "#0969da",
+        "darkValue": "#2f81f7",
+        "tonalRamp": [
+          "oklch(15% 0.093 257.5)",
+          "oklch(26% 0.121 257.5)",
+          "oklch(38% 0.149 257.5)",
+          "oklch(49% 0.177 257.5)",
+          "oklch(61% 0.177 257.5)",
+          "oklch(72% 0.149 257.5)",
+          "oklch(84% 0.121 257.5)",
+          "oklch(95% 0.093 257.5)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Link Hover Blue",
+        "canonical": "#0550ae",
+        "darkValue": "#539bf5",
+        "tonalRamp": [
+          "oklch(15% 0.08 258.2)",
+          "oklch(26% 0.104 258.2)",
+          "oklch(38% 0.128 258.2)",
+          "oklch(49% 0.152 258.2)",
+          "oklch(61% 0.152 258.2)",
+          "oklch(72% 0.128 258.2)",
+          "oklch(84% 0.104 258.2)",
+          "oklch(95% 0.08 258.2)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Open State Green",
+        "canonical": "#1a7f37",
+        "darkValue": "#3fb950",
+        "tonalRamp": [
+          "oklch(15% 0.069 148.0)",
+          "oklch(26% 0.089 148.0)",
+          "oklch(38% 0.109 148.0)",
+          "oklch(49% 0.13 148.0)",
+          "oklch(61% 0.13 148.0)",
+          "oklch(72% 0.109 148.0)",
+          "oklch(84% 0.089 148.0)",
+          "oklch(95% 0.069 148.0)"
+        ]
+      },
+      "merged-purple": {
+        "role": "secondary",
+        "displayName": "Merged Pull Purple",
+        "canonical": "#8250df",
+        "darkValue": "#a371f7",
+        "tonalRamp": [
+          "oklch(15% 0.101 295.0)",
+          "oklch(26% 0.132 295.0)",
+          "oklch(38% 0.162 295.0)",
+          "oklch(49% 0.192 295.0)",
+          "oklch(61% 0.192 295.0)",
+          "oklch(72% 0.162 295.0)",
+          "oklch(84% 0.132 295.0)",
+          "oklch(95% 0.101 295.0)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger Red",
+        "canonical": "#cf222e",
+        "darkValue": "#f85149",
+        "tonalRamp": [
+          "oklch(15% 0.101 24.5)",
+          "oklch(26% 0.13 24.5)",
+          "oklch(38% 0.16 24.5)",
+          "oklch(49% 0.19 24.5)",
+          "oklch(61% 0.19 24.5)",
+          "oklch(72% 0.16 24.5)",
+          "oklch(84% 0.13 24.5)",
+          "oklch(95% 0.101 24.5)"
+        ]
+      },
+      "header-bar": {
+        "role": "neutral",
+        "displayName": "Header Ink Bar",
+        "canonical": "#24292f",
+        "darkValue": "#010409",
+        "tonalRamp": [
+          "oklch(15% 0.006 253.0)",
+          "oklch(26% 0.008 253.0)",
+          "oklch(38% 0.01 253.0)",
+          "oklch(49% 0.012 253.0)",
+          "oklch(61% 0.012 253.0)",
+          "oklch(72% 0.01 253.0)",
+          "oklch(84% 0.008 253.0)",
+          "oklch(95% 0.006 253.0)"
+        ]
+      },
+      "neutral-overlay": {
+        "role": "neutral",
+        "displayName": "Hover Overlay",
+        "canonical": "#afb8c133",
+        "darkValue": "#6e768166",
+        "tonalRamp": [
+          "oklch(15% 0.008 248.0)",
+          "oklch(26% 0.01 248.0)",
+          "oklch(38% 0.013 248.0)",
+          "oklch(49% 0.015 248.0)",
+          "oklch(61% 0.015 248.0)",
+          "oklch(72% 0.013 248.0)",
+          "oklch(84% 0.01 248.0)",
+          "oklch(95% 0.008 248.0)"
+        ]
+      },
+      "calendar-empty": {
+        "role": "data-viz",
+        "displayName": "Calendar Empty",
+        "canonical": "#ebedf0",
+        "darkValue": "#161b22",
+        "tonalRamp": [
+          "#0e4429",
+          "#006d32",
+          "#216e39",
+          "#30a14e",
+          "#26a641",
+          "#40c463",
+          "#9be9a8",
+          "#ebedf0"
+        ]
+      },
+      "calendar-green-1": {
+        "role": "data-viz",
+        "displayName": "Calendar Green 1",
+        "canonical": "#9be9a8",
+        "darkValue": "#39d353",
+        "tonalRamp": [
+          "#0e4429",
+          "#006d32",
+          "#216e39",
+          "#30a14e",
+          "#26a641",
+          "#40c463",
+          "#9be9a8",
+          "#ebedf0"
+        ]
+      },
+      "calendar-green-2": {
+        "role": "data-viz",
+        "displayName": "Calendar Green 2",
+        "canonical": "#40c463",
+        "darkValue": "#26a641",
+        "tonalRamp": [
+          "#0e4429",
+          "#006d32",
+          "#216e39",
+          "#30a14e",
+          "#26a641",
+          "#40c463",
+          "#9be9a8",
+          "#ebedf0"
+        ]
+      },
+      "calendar-green-3": {
+        "role": "data-viz",
+        "displayName": "Calendar Green 3",
+        "canonical": "#30a14e",
+        "darkValue": "#006d32",
+        "tonalRamp": [
+          "#0e4429",
+          "#006d32",
+          "#216e39",
+          "#30a14e",
+          "#26a641",
+          "#40c463",
+          "#9be9a8",
+          "#ebedf0"
+        ]
+      },
+      "calendar-green-4": {
+        "role": "data-viz",
+        "displayName": "Calendar Green 4",
+        "canonical": "#216e39",
+        "darkValue": "#0e4429",
+        "tonalRamp": [
+          "#0e4429",
+          "#006d32",
+          "#216e39",
+          "#30a14e",
+          "#26a641",
+          "#40c463",
+          "#9be9a8",
+          "#ebedf0"
+        ]
+      },
+      "tab-underline": {
+        "role": "secondary",
+        "displayName": "Active Tab Coral",
+        "canonical": "#fd8c73",
+        "darkValue": null,
+        "tonalRamp": [
+          "oklch(15% 0.07 33.5)",
+          "oklch(26% 0.091 33.5)",
+          "oklch(38% 0.111 33.5)",
+          "oklch(49% 0.132 33.5)",
+          "oklch(61% 0.132 33.5)",
+          "oklch(72% 0.111 33.5)",
+          "oklch(84% 0.091 33.5)",
+          "oklch(95% 0.07 33.5)"
+        ]
+      },
+      "selection": {
+        "role": "state",
+        "displayName": "Selection Blue",
+        "canonical": "#b6d7ff",
+        "darkValue": "#1f6febb0",
+        "tonalRamp": [
+          "oklch(15% 0.032 253.4)",
+          "oklch(26% 0.042 253.4)",
+          "oklch(38% 0.052 253.4)",
+          "oklch(49% 0.061 253.4)",
+          "oklch(61% 0.061 253.4)",
+          "oklch(72% 0.052 253.4)",
+          "oklch(84% 0.042 253.4)",
+          "oklch(95% 0.032 253.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "profile-name": {
+        "displayName": "Profile Name",
+        "purpose": "Sidebar h1 — the largest type on the page."
+      },
+      "login-name": {
+        "displayName": "Login",
+        "purpose": "Muted handle line under the name; the only light-weight type."
+      },
+      "headline": {
+        "displayName": "README Headline",
+        "purpose": "markdown-body h2 with hairline rule beneath."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and card titles, repo names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI chrome — meta rows, tabs, activity, header."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "README paragraphs and lists, 16px/1.6, 720px (75ch) measure."
+      },
+      "meta-label": {
+        "displayName": "Label",
+        "purpose": "Card meta, activity meta, footer."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code/path fragments (ui-monospace stack)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-hover",
+        "value": "0 1px 3px rgba(31,35,40,.1), 0 12px 32px rgba(66,74,89,.16)",
+        "purpose": "Pinned-card hover lift, paired with translateY(-1px) and a border shift. Light theme."
+      },
+      {
+        "name": "card-hover-dark",
+        "value": "0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.5)",
+        "purpose": "Pinned-card hover lift. Dark theme."
+      },
+      {
+        "name": "avatar-rest",
+        "value": "0 1px 2px rgba(0,0,0,.04)",
+        "purpose": "The only resting shadow on the page, under the 296px sidebar avatar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "theme-swap",
+        "value": "background .18s ease, color .18s ease",
+        "purpose": "Body cross-fade when the header toggle switches light/dark."
+      },
+      {
+        "name": "state-hover",
+        "value": "background .12s ease, color .12s ease, border-color .12s ease",
+        "purpose": "Nav links, tabs, buttons, search border."
+      },
+      {
+        "name": "card-lift",
+        "value": "box-shadow .18s ease, border-color .18s ease, transform .18s ease",
+        "purpose": "Pinned-card hover ensemble."
+      },
+      {
+        "name": "calendar-cell-in",
+        "value": "cellIn .45s cubic-bezier(.16,1,.3,1) forwards; delay var(--d) = 14ms per week column",
+        "purpose": "THE one authored motion moment: the 53-week year sweeps in left-to-right on load (opacity 0→1, scale .6→1). Legend cells do not animate."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "*{animation:none!important;transition:none!important}",
+        "purpose": "prefers-reduced-motion: reduce — cells render fully opaque at rest; nothing moves."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "680px"
+      },
+      {
+        "name": "footer-stack",
+        "value": "760px"
+      },
+      {
+        "name": "nav-hide",
+        "value": "820px"
+      },
+      {
+        "name": "layout-stack",
+        "value": "1010px"
+      },
+      {
+        "name": "pin-grid-2col",
+        "value": "1160px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pinned Repo Card",
+      "kind": "card",
+      "refersTo": "pinned-card",
+      "description": "Pinned repository card: 1px hairline border, flat at rest, lifts with layered hover shadow + 1px translate.",
+      "html": "<article class=\"ds-pin-card\"><div class=\"ds-pin-top\"><svg class=\"ds-octicon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8.5Z\"/></svg><a class=\"ds-pin-name\" href=\"#\">drishyam-1</a><span class=\"ds-pin-badge\">Public</span></div><p>Decoupled T5Gemma-2-270M System-1 decision engine — v5-A: 95.89% / AUC 0.9878.</p><div class=\"ds-pin-bottom\"><span class=\"ds-lang-dot\"></span>Python</div></article>",
+      "css": ".ds-pin-card{border:1px solid #d0d7de;border-radius:6px;padding:16px;background:#ffffff;color:#59636e;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;display:flex;flex-direction:column;gap:8px;transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;} .ds-pin-card:hover{border-color:#59636e;box-shadow:0 1px 3px rgba(31,35,40,.1),0 12px 32px rgba(66,74,89,.16);transform:translateY(-1px);} .ds-pin-top{display:flex;align-items:center;gap:8px;min-width:0;} .ds-octicon{fill:currentColor;flex:none;color:#59636e;} .ds-pin-name{font-weight:600;font-size:16px;color:#0969da;text-decoration:none;} .ds-pin-name:hover,.ds-pin-name:focus-visible{color:#0550ae;} .ds-pin-name:focus-visible{outline:2px solid #0969da;outline-offset:2px;border-radius:4px;} .ds-pin-badge{margin-left:auto;font-size:12px;color:#59636e;border:1px solid #d0d7de;border-radius:16px;padding:0 7px;line-height:18px;flex:none;} .ds-pin-bottom{display:flex;align-items:center;gap:4px;} .ds-lang-dot{width:10px;height:10px;border-radius:50%;background:#3572A5;} .ds-dark .ds-pin-card{background:#0d1117;border-color:#30363d;color:#8b949e;} .ds-dark .ds-pin-card:hover{border-color:#8b949e;box-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);} .ds-dark .ds-pin-name{color:#2f81f7;}"
+    },
+    {
+      "name": "Follow Button",
+      "kind": "button",
+      "refersTo": "follow-button",
+      "description": "GitHub secondary button — the only button style on the page; no filled primary exists.",
+      "html": "<a class=\"ds-follow-btn\" href=\"#\"><svg class=\"ds-octicon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg>View on GitHub</a>",
+      "css": ".ds-follow-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:296px;padding:5px 16px;font-size:14px;font-weight:500;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;color:#1f2328;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;cursor:pointer;text-decoration:none;transition:background .12s ease,border-color .12s ease;} .ds-follow-btn:hover{border-color:#59636e;background:#f6f8fa;} .ds-follow-btn:focus-visible{outline:2px solid #0969da;outline-offset:2px;border-radius:4px;} .ds-octicon{fill:currentColor;flex:none;color:#1f2328;}"
+    },
+    {
+      "name": "Header Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Translucent search field on the always-dark header bar; focus-within (not focus) shifts the border to link blue.",
+      "html": "<form class=\"ds-search\"><svg class=\"ds-octicon\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z\"/></svg><input type=\"search\" placeholder=\"Type / to search\" aria-label=\"Search GitHub\" /><kbd>/</kbd></form>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;max-width:320px;border:1px solid #ffffff26;border-radius:6px;padding:5px 12px;background:#ffffff10;transition:border-color .15s ease;} .ds-search:focus-within{border-color:#0969da;} .ds-octicon{fill:currentColor;color:#ffffffcc;flex:none;} .ds-search input{flex:1;background:none;border:none;color:#fff;font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;outline:none;min-width:0;} .ds-search input::placeholder{color:#e6edf366;} .ds-search input:focus-visible{outline:none;} .ds-search kbd{font-family:inherit;font-size:11px;color:#e6edf380;border:1px solid #e6edf326;border-radius:3px;padding:0 5px;line-height:16px;}"
+    },
+    {
+      "name": "Profile Tab Row",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Sticky profile tab row; active tab gets 600 weight and the single coral underline (theme-independent).",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\" href=\"#\">Overview</a><a class=\"ds-tab\" href=\"#\">Repositories <span class=\"ds-counter\">23</span></a><a class=\"ds-tab\" href=\"#\">Stars</a></nav>",
+      "css": ".ds-tabs{display:flex;align-items:center;gap:2px;border-bottom:1px solid #d0d7de;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;} .ds-tab{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-size:14px;color:#1f2328;border-radius:6px 6px 0 0;position:relative;text-decoration:none;transition:background .12s ease;} .ds-tab:hover{background:#afb8c133;} .ds-tab:focus-visible{outline:2px solid #0969da;outline-offset:-2px;border-radius:6px 6px 0 0;} .ds-tab-active{font-weight:600;} .ds-tab-active::after{content:\"\";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:#fd8c73;border-radius:2px;} .ds-counter{background:#afb8c133;border-radius:10px;padding:0 8px;font-size:12px;line-height:18px;color:#59636e;}"
+    },
+    {
+      "name": "Contribution Calendar (signature)",
+      "kind": "custom",
+      "refersTo": "calendar-cell",
+      "description": "The one authored motion moment: 10px cells enter with a 14ms/week staggered sweep. Hover promotes the inset outline. Dark override included.",
+      "html": "<div class=\"ds-cal\"><div class=\"ds-cal-col\" style=\"--d:0ms\"><span class=\"ds-cell l0\"></span><span class=\"ds-cell l1\"></span><span class=\"ds-cell l2\"></span><span class=\"ds-cell l3\"></span><span class=\"ds-cell l4\"></span><span class=\"ds-cell l2\"></span><span class=\"ds-cell l0\"></span></div><div class=\"ds-cal-col\" style=\"--d:14ms\"><span class=\"ds-cell l0\"></span><span class=\"ds-cell l2\"></span><span class=\"ds-cell l4\"></span><span class=\"ds-cell l4\"></span><span class=\"ds-cell l3\"></span><span class=\"ds-cell l1\"></span><span class=\"ds-cell l0\"></span></div><div class=\"ds-cal-col\" style=\"--d:28ms\"><span class=\"ds-cell l1\"></span><span class=\"ds-cell l3\"></span><span class=\"ds-cell l4\"></span><span class=\"ds-cell l2\"></span><span class=\"ds-cell l0\"></span><span class=\"ds-cell l0\"></span><span class=\"ds-cell l1\"></span></div></div>",
+      "css": ".ds-cal{display:flex;gap:3px;padding:10px 0;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;} .ds-cal-col{display:grid;grid-template-rows:repeat(7,10px);gap:3px;} .ds-cell{width:10px;height:10px;border-radius:2px;background:#ebedf0;outline:1px solid rgba(27,31,35,.06);outline-offset:-1px;opacity:0;transform:scale(.6);animation:ds-cellIn .45s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);} @keyframes ds-cellIn{to{opacity:1;transform:scale(1);}} .ds-cell:hover{outline:2px solid #59636e;outline-offset:-1px;position:relative;z-index:2;} .ds-cell.l1{background:#9be9a8;}.ds-cell.l2{background:#40c463;}.ds-cell.l3{background:#30a14e;}.ds-cell.l4{background:#216e39;} .ds-dark .ds-cell{outline:1px solid rgba(240,246,252,.09);} .ds-dark .ds-cell.l0{background:#161b22;}.ds-dark .ds-cell.l1{background:#39d353;}.ds-dark .ds-cell.l2{background:#26a641;}.ds-dark .ds-cell.l3{background:#006d32;}.ds-dark .ds-cell.l4{background:#0e4429;} .ds-dark .ds-cell:hover{outline-color:#8b949e;} @media(prefers-reduced-motion:reduce){.ds-cell{animation:none;opacity:1;transform:none;}}"
+    },
+    {
+      "name": "App Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Always-dark sticky header: mark, breadcrumb, translucent search, icon button. 12px 16px padding, 1280px inner max-width.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-mark\" href=\"#\" aria-label=\"GitHub\"><svg class=\"ds-octicon\" width=\"32\" height=\"32\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg></a><span class=\"ds-crumb\"><b>hr1juldey</b><span class=\"ds-slash\">/</span> overview</span></header>",
+      "css": ".ds-header{background:#24292f;border-bottom:1px solid #d8dee4;padding:12px 16px;display:flex;align-items:center;gap:16px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;} .ds-mark{color:#fff;display:inline-flex;} .ds-mark:focus-visible{outline:2px solid #0969da;outline-offset:2px;border-radius:4px;} .ds-octicon{fill:currentColor;} .ds-crumb{color:#ffffffcc;font-size:14px;white-space:nowrap;} .ds-crumb b{font-weight:600;color:#fff;} .ds-slash{color:#ffffffcc;opacity:.5;margin:0 2px;}"
+    },
+    {
+      "name": "README Heading and Prose",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "markdown-body anatomy: 24px/600 h2 with hairline rule, 16px/1.6 prose capped at 720px (75ch).",
+      "html": "<div class=\"ds-md\"><h2>Upstream contributions</h2><p>Since mid-November 2026: <strong>6 merged PRs across 5 repositories</strong>, more in review. Every number resolves to a public artifact.</p></div>",
+      "css": ".ds-md{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;max-width:720px;} .ds-md h2{font-size:24px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid #d0d7de;margin:1.5em 0 16px;color:#1f2328;} .ds-md p{margin:0 0 16px;font-size:16px;line-height:1.6;color:#1f2328;} .ds-md a{color:#0969da;text-decoration:none;} .ds-md a:hover{color:#0550ae;} .ds-dark .ds-md h2{border-bottom-color:#30363d;color:#e6edf3;} .ds-dark .ds-md p{color:#e6edf3;} .ds-dark .ds-md a{color:#2f81f7;}"
+    },
+    {
+      "name": "Site Footer",
+      "kind": "nav",
+      "refersTo": "readme-card",
+      "description": "12px muted footer with accent links and a right-aligned disclosure line that stacks left under 760px.",
+      "html": "<footer class=\"ds-footer\"><svg class=\"ds-octicon\" width=\"24\" height=\"24\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg><nav><a href=\"#\">GitHub</a> <a href=\"#\">Hugging Face</a></nav><span class=\"ds-disclosure\">hr1juldey.vercel.app — a personal portfolio styled after github.com. Not affiliated with GitHub.</span></footer>",
+      "css": ".ds-footer{border-top:1px solid #d0d7de;margin-top:48px;padding:24px 0 64px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:12px;color:#59636e;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans\",Helvetica,Arial,sans-serif;} .ds-octicon{fill:currentColor;color:#59636e;} .ds-footer nav{display:flex;flex-wrap:wrap;gap:16px;} .ds-footer a{color:#0969da;text-decoration:none;} .ds-footer a:hover{color:#0550ae;} .ds-footer a:focus-visible{outline:2px solid #0969da;outline-offset:2px;border-radius:4px;} .ds-disclosure{margin-left:auto;max-width:440px;text-align:right;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Public Record",
+    "overview": [
+      "The site is a single page that presents itself as a GitHub profile page — the one interface the audience already trusts and reads without instruction. There is no hero, no personal narrative layout, no custom art direction; the owner pinned the world in his own words on 2026-12-05 (\"just make it look like a GitHub page normal GitHub profile page don't apply your mind\"), and the build honors it by copying rather than interpreting. Familiarity is the design's entire power: a visitor believes the content because the container is the container they already believe.",
+      "Everything is drawn in the Primer vocabulary, both themes: a dark header bar with mark, breadcrumb and search; a 296px round-avatar profile sidebar; a sticky tab row with a coral active underline; a 3×2 pinned-repo card grid; a 53-week contribution calendar; a contribution activity list; and a README card set in GitHub's markdown-body typography. The system stack does the typographic work — no webfont is ever loaded — and depth is carried by 1px hairline borders, not shadows. Exactly one motion moment is authored: the contribution calendar's staggered cell entrance."
+    ],
+    "keyCharacteristics": [
+      "Faithful GitHub Primer replica, light and dark themes toggled from the header, color-scheme declared per theme.",
+      "System font stack as identity; ui-monospace for code fragments; no webfonts.",
+      "1px hairline borders and tonal fills carry all structure; shadows only as hover response.",
+      "Octicon-style inline SVGs (16px, fill: currentColor) — no icon fonts, no icon packages.",
+      "One authored motion moment: staggered calendar cell entrance (0.45s, 14ms/week stagger).",
+      "README prose measure capped at 720px (≈75ch); themed ::selection and thin themed scrollbars.",
+      "prefers-reduced-motion: reduce disables every animation and transition."
+    ],
+    "rules": [
+      {
+        "name": "The Two Themes Rule",
+        "body": "Every color is a light/dark pair authored together in src/pages/index.astro (:root and :root[data-theme=\"dark\"]). The frontmatter carries the light value as canonical; the dark partner lives in extensions.colorMeta.<token>.darkValue. Change one member of a pair, change both, and declare color-scheme per theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Coral Rule",
+        "body": "The coral tab underline (#fd8c73) is the only decorative accent on the page and appears exactly once. It is theme-independent. Do not reuse it anywhere else, and do not introduce a second decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The System Stack Rule",
+        "body": "Never load a webfont, never add a display face. The OS stack is the identity; a loaded font would break the replica contract instantly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Densities Rule",
+        "body": "UI chrome is 14px; the reading surface (README prose) is 16px/1.6. Do not blur the two — the density difference is what marks the README as a document rather than chrome.",
+        "section": "typography"
+      },
+      {
+        "name": "The 75ch Rule",
+        "body": "README paragraphs and lists cap at 720px max-width. On viewports under 680px the cap lifts and padding drops to 20px, but the measure discipline stays for any new reading surface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-Is-Elevation Rule",
+        "body": "Surfaces are flat at rest; a 1px hairline border separates every structure. Shadows may appear only as hover response on interactive cards. If you feel the need for a resting shadow or gradient, the answer is a border or a tonal fill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Motion Moment Rule",
+        "body": "The calendar's staggered entrance is the only authored motion on the page. Everything else moves only as state feedback, ≤0.18s ease. Do not add scroll animations, reveals, or parallax; they would break the \"this is just GitHub\" contract.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do copy Primer values verbatim from this file and treat github.com as the reference render — when unsure, match GitHub, don't interpret it.",
+      "Do author every color as a light/dark pair with color-scheme declared per theme, and keep the frontmatter light value and the sidecar dark twin in sync.",
+      "Do use inline octicon-style SVGs at 16px with fill: currentColor; let them inherit ink color.",
+      "Do keep links one hop: full URLs out to the public artifact, always in link blue.",
+      "Do honor prefers-reduced-motion: reduce by disabling all animation and transition.",
+      "Do cap reading-surface prose at 720px and keep UI chrome at 14px against it.",
+      "Do theme the ::selection and thin scrollbars — the details that sell the replica.",
+      "Do keep the follow button full-width in the sidebar (max 296px; 100% on stacked mobile)."
+    ],
+    "donts": [
+      "Don't add a hero section, illustration, gradient, or portfolio-template layout — the bespoke-portfolio direction is the confirmed anti-reference.",
+      "Don't load a webfont or add a display face; the system stack is the identity.",
+      "Don't use link blue as a fill for large areas — links, focus rings, and footer nav only.",
+      "Don't introduce a second decorative accent, or reuse the coral anywhere but the active tab underline.",
+      "Don't put resting shadows on surfaces; a 1px border or tonal fill is the structural device.",
+      "Don't animate anything beyond state transitions (≤0.18s) and the calendar's single staggered entrance.",
+      "Don't add a filled primary button — the page's only button is GitHub's secondary style."
+    ]
+  }
+}

@@ -1,5 +1,13 @@
 ---
 import contrib from '../contributions.json';
+import pinnedSrc from '../pinned.json';
+import activitySrc from '../activity.json';
+import syncStamp from '../sync.json';
+const PROF = syncStamp;
+
+const pinned = pinnedSrc;
+const activity = activitySrc;
+const SYNC_DATE = syncStamp.generated;
 
 const TOTAL = contrib.total;
 const weeks = contrib.weeks; // 53 weeks × 7 days, oldest → newest
@@ -22,25 +30,6 @@ for (let i = 1; i < weeks.length; i++) {
   }
 }
 
-const mkRepo = (name, desc, lang, langColor) => ({ name, desc, lang, langColor });
-const pinned = [
-  mkRepo('drishyam-1', 'Decoupled T5Gemma-2-270M System-1 decision engine — state-only encoder cache + parallel slot decoder. v5-A: 95.89% / AUC 0.9878 / ECE 0.020.', 'Python', '#3572A5'),
-  mkRepo('histogate', 'Stain-invariant 9-class colorectal H&E tissue classifier that refuses unfamiliar input instead of guessing. Negative distillation result published.', 'Python', '#3572A5'),
-  mkRepo('Chintak', 'LNCM research: liquid next-concept modeling for diff-based code editing. Work in progress.', 'Python', '#3572A5'),
-  mkRepo('ctx-gateway', 'The gateway pattern from my day job, rebuilt clean-room in public: capability registry, per-task routing, token budgets, failure isolation.', 'Python', '#3572A5'),
-  mkRepo('VerifAI', 'Fraud detection with self-supervised representation learning (JEPA-class).', 'Python', '#3572A5'),
-  mkRepo('avatar-engine', "Project AVANI body-control layer — the spinal cord to Hermes's prefrontal cortex.", 'Python', '#3572A5'),
-];
-
-const activity = [
-  { repo: 'NousResearch/hermes-agent', n: 162684, title: 'fix(desktop): idle-exit and supersede honor live background processes', state: 'open', date: 'Dec 4' },
-  { repo: 'huggingface/smolagents', n: 3227, title: 'DuckDuckGo parser: discard incomplete record when a new result starts', state: 'open', date: 'Dec 4' },
-  { repo: 'NousResearch/hermes-agent', n: 162167, title: 'Tavily keys, escaped netrc passwords, labelled field dumps and bridge env', state: 'merged', date: 'Dec 1' },
-  { repo: 'NousResearch/hermes-agent', n: 162246, title: 'fix(redact): mask credential-shaped output regardless of producing component', state: 'open', date: 'Dec 1' },
-  { repo: 'huggingface/hf-mcp-server', n: 290, title: "hf_fs: reject '..' URI path segments at parse; classify upstream failures", state: 'merged', date: 'Nov 27' },
-  { repo: 'svs/compos', n: 20, title: 'hotload: a backend that ignores keeps the daemon up', state: 'merged', date: 'Nov 24' },
-  { repo: 'svs/compos', n: 19, title: 'chat: agent-switch offers what the connector backend reported', state: 'merged', date: 'Nov 23' },
-];
 const prUrl = (a) => `https://github.com/${a.repo}/pull/${a.n}`;
 const fmtDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const CAL_LEFT = 32; // px offset of the week columns (day-label gutter)
@@ -381,11 +370,11 @@ a:hover{color:var(--accent-hover)}
         </span>
         <span>
           <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.57 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.57 6.005 6.005 0 0 1 3.432-5.142 3.999 3.999 0 1 1 5.123 0ZM8 1.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
-          <span class="count">10</span> followers · <span class="count">35</span> following
+          <span class="count">{PROF.followers}</span> followers · <span class="count">{PROF.following}</span> following
         </span>
         <span>
           <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8.5Z"/></svg>
-          23 public repositories
+          {PROF.publicRepos} public repositories
         </span>
       </div>
     </aside>
@@ -394,7 +383,7 @@ a:hover{color:var(--accent-hover)}
       <nav class="tabs" aria-label="Profile sections">
         <a class="tab active" href="#top">Overview</a>
         <a class="tab" href="https://github.com/hr1juldey?tab=repositories" target="_blank" rel="noopener">
-          Repositories <span class="counter">23</span>
+          Repositories <span class="counter">{PROF.publicRepos}</span>
         </a>
         <a class="tab" href="https://github.com/hr1juldey?tab=stars" target="_blank" rel="noopener">Stars</a>
         <a class="tab" href="https://huggingface.co/riju279" target="_blank" rel="noopener">Models</a>
@@ -580,7 +569,7 @@ a:hover{color:var(--accent-hover)}
       <a href="https://www.linkedin.com/in/dey-h-ml972">LinkedIn</a>
       <a href="mailto:phant0mhriju@gmail.com">Email</a>
     </nav>
-    <span class="disclosure">hr1juldey.vercel.app — a personal portfolio styled after github.com. Not affiliated with GitHub. Contribution data from the GitHub API, 2026-12-05.</span>
+    <span class="disclosure">hr1juldey.vercel.app — a personal portfolio styled after github.com. Not affiliated with GitHub. Contribution data from the GitHub API, {SYNC_DATE}.</span>
   </footer>
 </div>
 

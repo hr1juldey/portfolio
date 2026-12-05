@@ -1,233 +1,589 @@
 ---
+import contrib from '../contributions.json';
+
+const TOTAL = contrib.total;
+const weeks = contrib.weeks; // 53 weeks × 7 days, oldest → newest
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// GitHub-style level buckets
+const level = (n) => n === 0 ? 0 : n < 4 ? 1 : n < 8 ? 2 : n < 13 ? 3 : 4;
+
+// month label positions: a label at the first week whose month differs from the
+// previous week's, spaced at least 3 weeks apart so labels never collide
+const monthLabels = [];
+let lastLabelWeek = -10;
+for (let i = 1; i < weeks.length; i++) {
+  const d = new Date(weeks[i].contributionDays[0].date + 'T00:00:00');
+  const p = new Date(weeks[i-1].contributionDays[0].date + 'T00:00:00');
+  if (d.getMonth() !== p.getMonth() && i - lastLabelWeek >= 4) {
+    monthLabels.push({ week: i, label: MONTHS[d.getMonth()] });
+    lastLabelWeek = i;
+  }
+}
+
+const mkRepo = (name, desc, lang, langColor) => ({ name, desc, lang, langColor });
+const pinned = [
+  mkRepo('drishyam-1', 'Decoupled T5Gemma-2-270M System-1 decision engine — state-only encoder cache + parallel slot decoder. v5-A: 95.89% / AUC 0.9878 / ECE 0.020.', 'Python', '#3572A5'),
+  mkRepo('histogate', 'Stain-invariant 9-class colorectal H&E tissue classifier that refuses unfamiliar input instead of guessing. Negative distillation result published.', 'Python', '#3572A5'),
+  mkRepo('Chintak', 'LNCM research: liquid next-concept modeling for diff-based code editing. Work in progress.', 'Python', '#3572A5'),
+  mkRepo('ctx-gateway', 'The gateway pattern from my day job, rebuilt clean-room in public: capability registry, per-task routing, token budgets, failure isolation.', 'Python', '#3572A5'),
+  mkRepo('VerifAI', 'Fraud detection with self-supervised representation learning (JEPA-class).', 'Python', '#3572A5'),
+  mkRepo('avatar-engine', "Project AVANI body-control layer — the spinal cord to Hermes's prefrontal cortex.", 'Python', '#3572A5'),
+];
+
+const activity = [
+  { repo: 'NousResearch/hermes-agent', n: 162684, title: 'fix(desktop): idle-exit and supersede honor live background processes', state: 'open', date: 'Dec 4' },
+  { repo: 'huggingface/smolagents', n: 3227, title: 'DuckDuckGo parser: discard incomplete record when a new result starts', state: 'open', date: 'Dec 4' },
+  { repo: 'NousResearch/hermes-agent', n: 162167, title: 'Tavily keys, escaped netrc passwords, labelled field dumps and bridge env', state: 'merged', date: 'Dec 1' },
+  { repo: 'NousResearch/hermes-agent', n: 162246, title: 'fix(redact): mask credential-shaped output regardless of producing component', state: 'open', date: 'Dec 1' },
+  { repo: 'huggingface/hf-mcp-server', n: 290, title: "hf_fs: reject '..' URI path segments at parse; classify upstream failures", state: 'merged', date: 'Nov 27' },
+  { repo: 'svs/compos', n: 20, title: 'hotload: a backend that ignores keeps the daemon up', state: 'merged', date: 'Nov 24' },
+  { repo: 'svs/compos', n: 19, title: 'chat: agent-switch offers what the connector backend reported', state: 'merged', date: 'Nov 23' },
+];
+const prUrl = (a) => `https://github.com/${a.repo}/pull/${a.n}`;
+const fmtDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const CAL_LEFT = 32; // px offset of the week columns (day-label gutter)
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Hrijul Dey — field notes</title>
-<meta name="description" content="Biotechnologist by training, self-taught in ML. Agent infrastructure, tissue classifiers, embodied software — silicon that behaves like biology." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8525f'/><text x='16' y='22' font-size='16' font-family='serif' fill='white' text-anchor='middle'>H</text></svg>" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<title>Hrijul Dey (hr1juldey) — agent infrastructure & small-model decision engines</title>
+<meta name="description" content="Hrijul Dey — AI engineer. Agent infrastructure in production, small-model decision engines (Drishyam), tissue classifiers (HistoGate), LNCM research (Chintak). Every number is a dated ledger row." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath fill='%23fff' transform='translate(4 8)' d='M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z'/%3E%3C/svg%3E" />
 <script is:inline>
-  const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.dataset.theme = t;
 </script>
 <style is:global>
 :root{
-  --paper:#f5f1e9; --card:#fffdf8; --ink:#211d19; --mut:#6b645b; --dim:#a09889;
-  --eosin:#b8525f; --hema:#47406e; --rule:#211d1922;
-  --graph-stroke:#47406e;
+  color-scheme:light;
+  --bg:#ffffff; --canvas-subtle:#f6f8fa; --border:#d0d7de; --border-muted:#d8dee4;
+  --fg:#1f2328; --fg-muted:#59636e; --fg-subtle:#818b98;
+  --accent:#0969da; --accent-hover:#0550ae; --success:#1a7f37; --done:#8250df; --danger:#cf222e;
+  --neutral-muted:#afb8c133; --btn-bg:#f6f8fa; --header-bg:#24292f; --header-fg:#ffffffcc;
+  --cal-0:#ebedf0; --cal-1:#9be9a8; --cal-2:#40c463; --cal-3:#30a14e; --cal-4:#216e39;
+  --sel:#b6d7ff;
+  --shadow-hover:0 1px 3px rgba(31,35,40,.1),0 12px 32px rgba(66,74,89,.16);
 }
 :root[data-theme="dark"]{
-  --paper:#14120f; --card:#1d1a16; --ink:#ece7de; --mut:#a89f92; --dim:#6e675d;
-  --eosin:#d4737e; --hema:#9a8dd0; --rule:#ffffff1f;
-  --graph-stroke:#9a8dd0;
+  color-scheme:dark;
+  --bg:#0d1117; --canvas-subtle:#161b22; --border:#30363d; --border-muted:#21262d;
+  --fg:#e6edf3; --fg-muted:#8b949e; --fg-subtle:#6e7681;
+  --accent:#2f81f7; --accent-hover:#539bf5; --success:#3fb950; --done:#a371f7; --danger:#f85149;
+  --neutral-muted:#6e768166; --btn-bg:#21262d; --header-bg:#010409; --header-fg:#e6edf3cc;
+  --cal-0:#161b22; --cal-1:#39d353; --cal-2:#26a641; --cal-3:#006d32; --cal-4:#0e4429;
+  --sel:#1f6febb0;
+  --shadow-hover:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:"Fraunces",serif;line-height:1.7;
-  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
-.wrap{max-width:920px;margin:0 auto;padding:0 32px}
-a{color:inherit;text-decoration:none}
-.mono{font-family:"JetBrains Mono",monospace}
-
-.tog{position:fixed;top:14px;right:14px;z-index:5;font-family:"JetBrains Mono",monospace;font-size:11px;
-  letter-spacing:.08em;color:var(--dim);background:none;border:1px solid var(--rule);border-radius:8px;
-  padding:6px 11px;cursor:pointer}
-.tog:hover{color:var(--ink);border-color:var(--dim)}
-
-header{padding:64px 0 72px;display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:end}
-.kick{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:24px}
-h1{font-weight:300;font-size:clamp(44px,7vw,76px);line-height:1.04;letter-spacing:-.02em;font-variation-settings:"opsz" 100}
-h1 em{font-style:italic;font-weight:400;color:var(--hema)}
-.lede{margin-top:26px;font-size:17px;color:var(--mut);max-width:480px}
-.lede b{color:var(--ink);font-weight:500}
-.photo{justify-self:end;text-align:center}
-.photo img{width:200px;height:200px;object-fit:cover;border:1px solid var(--rule);padding:6px;background:var(--card);
-  filter:sepia(.16) saturate(.82) contrast(.97)}
-.photo figcaption{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--dim);margin-top:8px}
-
-.rule{border:none;border-top:1px solid var(--rule);margin:0}
-
-section{padding:52px 0 60px;display:grid;grid-template-columns:180px 1fr;gap:48px}
-section>h2{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--dim);padding-top:6px}
-section>div{max-width:600px}
-.era{margin-bottom:24px;font-size:15.5px;color:var(--mut)}
-.era .y{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--hema);letter-spacing:.1em;display:block;margin-bottom:4px}
-.era b{color:var(--ink);font-weight:500}
-
-.note{font-size:15.5px;color:var(--mut)}
-.note b{color:var(--ink);font-weight:500}
-.note .r{color:var(--eosin)}
-.hg{border-top:1px solid var(--rule);padding-top:28px;margin-top:28px;display:grid;grid-template-columns:1fr 150px;gap:36px}
-.hg h3{font-weight:400;font-style:italic;font-size:26px;color:var(--ink)}
-.hg .n{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--dim);letter-spacing:.08em;display:block;margin-bottom:10px}
-.hg p{font-size:14.5px;color:var(--mut);margin-top:12px}
-.hg p b{color:var(--ink);font-weight:500}
-.graph{padding-top:34px}
-.graph svg{width:150px;height:170px;overflow:visible}
-.graph path{fill:none;stroke:var(--graph-stroke);stroke-width:1;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 2.8s ease-out .4s forwards}
-.graph circle{fill:var(--eosin);opacity:0;animation:pop .5s ease-out forwards}
-.graph circle:nth-of-type(1){animation-delay:.3s}.graph circle:nth-of-type(2){animation-delay:.9s}
-.graph circle:nth-of-type(3){animation-delay:1.5s}.graph circle:nth-of-type(4){animation-delay:2.1s}
-.graph circle:nth-of-type(5){animation-delay:2.6s}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1}}
-.gcap{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--dim);margin-top:10px;line-height:1.6}
-
-.readout{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);margin-top:24px;
-  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 24px}
-.readout i{font-style:normal;color:var(--dim);margin-right:6px}
-.readout b{font-weight:400;color:var(--ink)}
-.acts{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:12px}
-.acts a{color:var(--hema);border-bottom:1px solid var(--hema);padding-bottom:2px}
-.acts a:hover{color:var(--eosin);border-color:var(--eosin)}
-.plates{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
-.plates figure{text-align:center}
-.plates img{width:104px;height:104px;display:block}
-.plates figcaption{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--dim);margin-top:7px;line-height:1.5}
-
-footer{padding:40px 0 80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--dim)}
-footer .mono a{color:var(--mut);border-bottom:1px solid var(--rule)}
-footer .mono a:hover{color:var(--ink)}
-@media(max-width:760px){
-  header{grid-template-columns:1fr}.photo{justify-self:start}
-  section{grid-template-columns:1fr;gap:18px;padding:40px 0 44px}
-  .hg{grid-template-columns:1fr}.graph{display:none}
-  .tog{top:10px;right:10px}
+::selection{background:var(--sel)}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  transition:background .18s ease,color .18s ease;
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.graph path{stroke-dashoffset:0}.graph circle{opacity:1}}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.octicon{fill:currentColor;display:inline-block;vertical-align:text-bottom;flex:none}
+
+/* ---------- header ---------- */
+.app-header{
+  background:var(--header-bg); border-bottom:1px solid var(--border-muted);
+  padding:12px 16px; position:sticky; top:0; z-index:20;
+}
+.app-header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.app-header .mark{color:#fff}
+.app-header .crumb{color:var(--header-fg);font-size:14px;white-space:nowrap}
+.app-header .crumb b{font-weight:600;color:#fff}
+.app-header .slash{color:var(--header-fg);opacity:.5;margin:0 2px}
+.search{
+  flex:1;max-width:320px;display:flex;align-items:center;gap:8px;min-width:0;
+  border:1px solid #ffffff26; border-radius:6px; padding:5px 12px;
+  background:#ffffff10; transition:border-color .15s ease;
+}
+.search:focus-within{border-color:var(--accent)}
+.search .octicon{color:var(--header-fg)}
+.search input{
+  flex:1;background:none;border:none;color:#fff;font:inherit;outline:none;min-width:0;
+}
+.search input::placeholder{color:#e6edf366}
+.search kbd{
+  font-family:inherit;font-size:11px;color:#e6edf380;border:1px solid #e6edf326;
+  border-radius:3px;padding:0 5px;line-height:16px;
+}
+.header-nav{display:flex;gap:4px;margin-left:auto}
+.header-nav a{
+  color:var(--header-fg);font-weight:500;padding:5px 10px;border-radius:6px;font-size:14px;
+  transition:background .12s ease,color .12s ease;
+}
+.header-nav a:hover{color:#fff;background:#ffffff14}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:6px;
+  color:var(--header-fg);background:none;border:none;cursor:pointer;
+  transition:background .12s ease;
+}
+.icon-btn:hover{background:#ffffff14;color:#fff}
+.avatar-thumb{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #ffffff26;display:block}
+@media(max-width:820px){.header-nav{display:none}.header-actions{margin-left:auto}}
+@media(max-width:680px){.search{display:none}}
+/* subtle themed scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--fg-subtle) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--fg-subtle);border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- page layout ---------- */
+.page{max-width:1280px;margin:0 auto;padding:32px 16px}
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:32px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:1010px){.layout{grid-template-columns:1fr;gap:0}}
+
+/* ---------- profile sidebar ---------- */
+.sidebar .avatar{
+  width:260px;height:260px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--border-muted);display:block;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media(max-width:1010px){.sidebar .avatar{width:200px;height:200px}}
+.sidebar h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:16px}
+.sidebar .login{font-size:20px;font-weight:300;color:var(--fg-muted);line-height:24px;margin-top:2px}
+.sidebar .bio{margin-top:16px;font-size:16px;color:var(--fg);line-height:1.5;max-width:260px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;max-width:296px}
+.badges img{height:20px;border-radius:2px}
+.follow-btn{
+  margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;max-width:296px;padding:5px 16px;font-size:14px;font-weight:500;
+  color:var(--fg);background:var(--btn-bg);border:1px solid var(--border);
+  border-radius:6px;cursor:pointer;transition:background .12s ease,border-color .12s ease;
+}
+@media(max-width:1010px){.follow-btn{max-width:100%}}
+.follow-btn:hover{border-color:var(--fg-muted);background:var(--canvas-subtle)}
+.follow-btn .octicon{color:var(--fg)}
+.meta{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.meta a,.meta span{display:inline-flex;align-items:center;gap:8px;color:var(--fg)}
+.meta a:hover{color:var(--accent-hover)}
+.meta .octicon{color:var(--fg-muted)}
+.meta .count{font-weight:600;color:var(--fg)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:57px;z-index:10;background:var(--bg);
+  display:flex;align-items:center;gap:2px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+}
+.tab{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-size:14px;
+  color:var(--fg);border-radius:6px 6px 0 0;position:relative;
+  transition:background .12s ease;
+}
+.tab:hover{background:var(--neutral-muted);color:var(--fg)}
+.tab .counter{background:var(--neutral-muted);border-radius:10px;padding:0 8px;font-size:12px;line-height:18px;color:var(--fg-muted)}
+.tab.active{font-weight:600}
+.tab.active::after{
+  content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;
+  background:#fd8c73;border-radius:2px;
+}
+
+/* ---------- pinned ---------- */
+.pin-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.pin-head .octicon{color:var(--fg-muted)}
+.pin-head h2{font-size:16px;font-weight:600}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1160px){.pin-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pin-grid{grid-template-columns:1fr}}
+.pin-card{
+  border:1px solid var(--border);border-radius:6px;padding:16px;background:var(--bg);
+  display:flex;flex-direction:column;gap:8px;height:100%;
+  transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+.pin-card:hover{border-color:var(--fg-muted);box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.pin-card .top{display:flex;align-items:center;gap:8px;min-width:0}
+.pin-card .octicon{color:var(--fg-muted)}
+.pin-card .name{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.pin-card .badge{margin-left:auto;font-size:12px;color:var(--fg-muted);border:1px solid var(--border);border-radius:16px;padding:0 7px;line-height:18px;flex:none}
+.pin-card p{color:var(--fg-muted);font-size:12px;line-height:1.5;flex:1}
+.pin-card .bottom{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--fg-muted)}
+.pin-card .lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}
+
+/* ---------- contribution calendar ---------- */
+.contrib{border:1px solid var(--border);border-radius:6px;padding:16px;margin-top:24px;background:var(--bg)}
+.contrib h2{font-size:16px;font-weight:600}
+.contrib h2 .total{color:var(--fg);font-weight:600}
+.cal-scroll{overflow-x:auto;overflow-y:hidden;padding-top:10px;margin-top:4px}
+.cal{display:grid;grid-template-rows:auto 1fr;gap:4px;width:max-content}
+.cal-months{display:flex;gap:3px;padding-left:var(--cal-left);font-size:10px;line-height:12px;color:var(--fg-muted);height:12px;position:relative}
+.cal-months span{position:absolute;white-space:nowrap}
+.cal-body{display:flex;gap:3px}
+.cal-days{display:grid;grid-template-rows:repeat(7,10px);gap:3px;font-size:9px;color:var(--fg-muted);padding-right:6px}
+.cal-days span{line-height:10px;visibility:hidden}
+.cal-days span:nth-child(2n+2){visibility:visible}
+.cal-weeks{display:flex;gap:3px}
+.cal-col{display:grid;grid-template-rows:repeat(7,10px);gap:3px}
+.cal-cell{
+  width:10px;height:10px;border-radius:2px;background:var(--cal-0);
+  outline:1px solid rgba(27,31,35,.06);outline-offset:-1px;
+  opacity:0;transform:scale(.6);
+  animation:cellIn .45s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:var(--d,0s);
+}
+:root[data-theme="dark"] .cal-cell{outline:1px solid rgba(240,246,252,.09)}
+@keyframes cellIn{to{opacity:1;transform:scale(1)}}
+.cal-cell.l1{background:var(--cal-1)}.cal-cell.l2{background:var(--cal-2)}
+.cal-cell.l3{background:var(--cal-3)}.cal-cell.l4{background:var(--cal-4)}
+.cal-cell:hover{outline:2px solid var(--fg-muted);outline-offset:-1px;position:relative;z-index:2}
+.cal-legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--fg-muted);justify-content:flex-end;flex-wrap:wrap}
+.cal-legend .box{display:flex;gap:3px;align-items:center}
+.cal-legend .cal-cell{animation:none;opacity:1;transform:none}
+.contrib-link{font-size:12px;color:var(--fg-muted);margin-top:6px}
+.contrib-link a{color:inherit}
+.contrib-link a:hover{color:var(--accent)}
+
+/* ---------- activity ---------- */
+.activity{margin-top:24px}
+.activity h2{font-size:16px;font-weight:600;margin-bottom:12px}
+.act-list{display:flex;flex-direction:column;gap:16px}
+.act-item{display:flex;gap:12px}
+.act-item .octicon{margin-top:2px}
+.act-item .state-open{color:var(--success)}
+.act-item .state-merged{color:var(--done)}
+.act-item .body{flex:1;font-size:14px;min-width:0}
+.act-item .body .act-title{color:var(--fg);font-weight:600;overflow-wrap:anywhere}
+.act-item .body .act-title a{color:inherit}
+.act-item .body .act-title a:hover{color:var(--accent)}
+.act-item .body .act-meta{color:var(--fg-muted);font-size:12px;margin-top:2px}
+
+/* ---------- readme card ---------- */
+.readme{border:1px solid var(--border);border-radius:6px;margin-top:24px;background:var(--bg);overflow:hidden}
+.readme-head{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;
+  border-bottom:1px solid var(--border);
+}
+.readme-head .octicon{color:var(--fg-muted)}
+.readme-head .path{font-size:14px}
+.readme-head .path b{font-weight:600}
+.markdown-body{padding:32px;max-width:920px}
+@media(max-width:680px){.markdown-body{padding:20px}}
+.markdown-body p{margin:0 0 16px;font-size:16px;line-height:1.6}
+.markdown-body h2{
+  font-size:16px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--border);
+  margin:28px 0 16px;
+}
+.markdown-body table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:16px;font-size:14px}
+.markdown-body th,.markdown-body td{border:1px solid var(--border);padding:6px 13px;text-align:left;vertical-align:top}
+.markdown-body th{background:var(--canvas-subtle);font-weight:600}
+.markdown-body td{color:var(--fg-muted);line-height:1.5}
+.markdown-body td:first-child{white-space:nowrap}
+.markdown-body td:first-child a{font-weight:600}
+.markdown-body td strong{color:var(--fg);font-weight:600}
+.markdown-body em{font-style:italic}
+.markdown-body ul{margin:0 0 16px;padding-left:28px;font-size:16px;line-height:1.6}
+.markdown-body ul li{margin-bottom:8px}
+.markdown-body hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+.markdown-body .contact{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:16px;margin-top:8px}
+
+/* ---------- footer ---------- */
+.site-footer{
+  border-top:1px solid var(--border);margin-top:48px;padding:24px 0 64px;
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;
+  font-size:12px;color:var(--fg-muted);
+}
+.site-footer .mark{color:var(--fg-muted)}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:16px}
+.site-footer a{color:var(--accent)}
+.site-footer .disclosure{margin-left:auto;max-width:440px;text-align:right}
+@media(max-width:760px){.site-footer .disclosure{margin-left:0;text-align:left}}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .cal-cell{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<button class="tog" id="tog" aria-label="toggle dark mode">☾ dark</button>
-<div class="wrap">
 
-<header>
-  <div>
-    <div class="kick">field notes · thane, india · open to remote</div>
-    <h1>I want silicon that<br><em>behaves like biology.</em></h1>
-    <p class="lede">Biotechnologist by training, self-taught in ML, born in Kolkata to a nuclear physicist.
-    Agent infrastructure, tissue classifiers, embodied software — <b>a gate that can fail and a number that can be
-    read on every one.</b></p>
+<header class="app-header">
+  <div class="app-header-inner">
+    <a href="https://github.com/" aria-label="GitHub" class="mark">
+      <svg class="octicon" width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </a>
+    <span class="crumb"><b>hr1juldey</b><span class="slash">/</span> overview</span>
+    <form class="search" role="search" action="https://github.com/search" method="get" target="_blank" rel="noopener">
+      <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+      <input type="search" name="q" placeholder="Type / to search" aria-label="Search GitHub" />
+      <kbd>/</kbd>
+    </form>
+    <nav class="header-nav" aria-label="Global">
+      <a href="https://github.com/pulls" target="_blank" rel="noopener">Pull requests</a>
+      <a href="https://github.com/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://huggingface.co/riju279" target="_blank" rel="noopener">Hugging Face ↗</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.343 3.843a.75.75 0 0 1 1.06 0l1.061 1.06a.749.749 0 0 1-1.06 1.061L2.343 4.904a.75.75 0 0 1 0-1.06Zm9.193 9.193a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm13 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8Z"/></svg>
+      </button>
+      <a href="https://github.com/hr1juldey" aria-label="View profile on GitHub">
+        <img class="avatar-thumb" src="/me.jpg" alt="Hrijul Dey" />
+      </a>
+    </div>
   </div>
-  <figure class="photo">
-    <img src="/me.jpg" alt="Hrijul Dey" />
-    <figcaption>fig. 1 — the author, on two wheels most Sundays</figcaption>
-  </figure>
 </header>
 
-<hr class="rule" />
+<div class="page">
+  <div class="layout">
 
-<section>
-  <h2>field<br>notes</h2>
-  <div>
-    <div class="era"><span class="y">origins — kolkata, 1999</span>Born to a nuclear physicist and a teacher.
-    Ramakrishna Mission, Bengali medium, where only the minimum mattered. Wanted medicine, came out a
-    <b>biotechnologist (VIT Vellore)</b> — then taught myself the ML half, because I wanted silicon to behave
-    like the cells I was studying.</div>
-    <div class="era"><span class="y">habitat — the day job</span>Agent infrastructure for a 500-person org:
-    routing, budgets, failure isolation, token cost down 15×. Every quarter I find the repeated work and build
-    <b>software factories</b> around it — the system builds itself, I monitor.</div>
-    <div class="era"><span class="y">nocturnal — the nights</span>Tissue classifiers, motion rigs that walk without
-    limping, software with a voice and a body. One question underneath: <b>how far can silicon go before it counts
-    as biology?</b></div>
-    <div class="era"><span class="y">observed behaviour — mornings</span>Wake 5:30. Stretch stiff tendons.
-    <b>Swim</b> at the local club. Cook the day's food, then cook more code than food. Cyclist. Jungle-walker.
-    3D-print what I design. Papers and comics, both.</div>
+    <aside class="sidebar">
+      <img class="avatar" src="/me.jpg" alt="Hrijul Dey" />
+      <h1>Hrijul Dey</h1>
+      <div class="login">hr1juldey</div>
+      <p class="bio">AI engineer — agent infra in production; small-model decision engines. 6 upstream PRs merged (HF, Nous, others).</p>
+      <div class="badges">
+        <img src="https://img.shields.io/badge/Python-production%20daily-3776AB?logo=python&logoColor=white" alt="Python: production daily" />
+        <img src="https://img.shields.io/badge/TypeScript-13%20open%20PRs-3178C6?logo=typescript&logoColor=white" alt="TypeScript: 13 open PRs" />
+        <img src="https://img.shields.io/badge/MCP-in%20production-8A2BE2" alt="MCP: in production" />
+        <img src="https://img.shields.io/badge/LLM%20systems-agent%20infra-FF6F00" alt="LLM systems: agent infra" />
+        <img src="https://img.shields.io/badge/location-Thane%2C%20India%20%C2%B7%20remote-success" alt="Location: Thane, India · remote" />
+      </div>
+      <a class="follow-btn" href="https://github.com/hr1juldey" target="_blank" rel="noopener">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        View on GitHub
+      </a>
+      <div class="meta">
+        <a href="https://github.com/hr1juldey" target="_blank" rel="noopener">
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95Zm-1.06 9.5a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 1 1-2.83-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95Z"/></svg>
+          github.com/hr1juldey
+        </a>
+        <a href="https://hr1juldey.vercel.app">
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95Zm-1.06 9.5a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 1 1-2.83-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95Z"/></svg>
+          hr1juldey.vercel.app
+        </a>
+        <a href="mailto:phant0mhriju@gmail.com">
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2Zm0.25 1.5v7.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V3.5l-6.5 4.05a.75.75 0 0 1-.75 0L2 3.5Z"/></svg>
+          phant0mhriju@gmail.com
+        </a>
+        <span>
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m12.596 11.596-3.535 3.536a1.5 1.5 0 0 1-2.122 0l-3.535-3.536a6.5 6.5 0 1 1 9.192-9.193 6.5 6.5 0 0 1 0 9.193ZM8 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+          Thane, Maharashtra, India
+        </span>
+        <span>
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.57 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.57 6.005 6.005 0 0 1 3.432-5.142 3.999 3.999 0 1 1 5.123 0ZM8 1.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
+          <span class="count">10</span> followers · <span class="count">35</span> following
+        </span>
+        <span>
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8.5Z"/></svg>
+          23 public repositories
+        </span>
+      </div>
+    </aside>
+
+    <main>
+      <nav class="tabs" aria-label="Profile sections">
+        <a class="tab active" href="#top">Overview</a>
+        <a class="tab" href="https://github.com/hr1juldey?tab=repositories" target="_blank" rel="noopener">
+          Repositories <span class="counter">23</span>
+        </a>
+        <a class="tab" href="https://github.com/hr1juldey?tab=stars" target="_blank" rel="noopener">Stars</a>
+        <a class="tab" href="https://huggingface.co/riju279" target="_blank" rel="noopener">Models</a>
+      </nav>
+
+      <div id="top"></div>
+
+      <section aria-labelledby="pinned-heading">
+        <div class="pin-head">
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.75.75A.75.75 0 0 1 7.5 0h1a.75.75 0 0 1 .75.75v4.33c1.63.55 2.75 2.05 2.75 3.92v.5a.75.75 0 0 1-.75.75H8.75v4.75a.75.75 0 0 1-1.5 0V10.25H4.75a.75.75 0 0 1-.75-.75v-.5c0-1.87 1.12-3.37 2.75-3.92Z"/></svg>
+          <h2 id="pinned-heading">Pinned</h2>
+        </div>
+        <div class="pin-grid">
+          {pinned.map((r) => (
+            <article class="pin-card">
+              <div class="top">
+                <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8.5Z"/></svg>
+                <a class="name" href={`https://github.com/hr1juldey/${r.name}`}>{r.name}</a>
+                <span class="badge">Public</span>
+              </div>
+              <p>{r.desc}</p>
+              <div class="bottom">
+                <span><span class="lang-dot" style={`background:${r.langColor}`}></span>{r.lang}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="contrib" aria-labelledby="contrib-heading">
+        <h2 id="contrib-heading"><span class="total">{TOTAL.toLocaleString('en-US')}</span> contributions in the last year</h2>
+        <div class="cal-scroll">
+          <div class="cal" role="img" aria-label={`Contribution calendar: ${TOTAL} contributions in the last year`}>
+            <div class="cal-months" aria-hidden="true">
+              {monthLabels.map((m) => <span style={`left:${CAL_LEFT + m.week * 13}px`}>{m.label}</span>)}
+            </div>
+            <div class="cal-body">
+              <div class="cal-days" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="cal-weeks">
+                {weeks.map((w, wi) => (
+                  <div class="cal-col">
+                    {w.contributionDays.map((d) => (
+                      <span
+                        class={`cal-cell l${level(d.contributionCount)}`}
+                        style={`--d:${wi * 14}ms`}
+                        title={`${d.contributionCount === 0 ? 'No contributions' : d.contributionCount + ' contribution' + (d.contributionCount === 1 ? '' : 's')} on ${fmtDate(d.date)}`}
+                        aria-label={`${d.contributionCount} contributions on ${fmtDate(d.date)}`}
+                      ></span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cal-legend">
+          <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile" target="_blank" rel="noopener" style="color:inherit;font-size:11px">Learn how we count contributions</a>
+          <span class="box" aria-hidden="true">
+            <span>Less</span>
+            <span class="cal-cell l0" title="No contributions"></span>
+            <span class="cal-cell l1" title="1-3 contributions"></span>
+            <span class="cal-cell l2" title="4-7 contributions"></span>
+            <span class="cal-cell l3" title="8-12 contributions"></span>
+            <span class="cal-cell l4" title="13+ contributions"></span>
+            <span>More</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="activity" aria-labelledby="activity-heading">
+        <h2 id="activity-heading">Contribution activity</h2>
+        <div class="act-list">
+          {activity.map((a) => (
+            <div class="act-item">
+              <svg class={`octicon ${a.state === 'merged' ? 'state-merged' : 'state-open'}`} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                {a.state === 'merged'
+                  ? <path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1-1.012 1.811 5.75 5.75 0 0 1-4.196-2.21 4.25 4.25 0 0 0-.82 1.362V12.5a.75.75 0 0 1-1.5 0v-9a.75.75 0 0 1 1.5 0v1.654Z"/>
+                  : <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1.5a2.5 2.5 0 0 1 2.5 2.5v5.628a2.251 2.251 0 1 1-1.5 0V5A1 1 0 0 0 11.5 4H10v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354Z"/>
+                }
+              </svg>
+              <div class="body">
+                <span class="act-title"><a href={prUrl(a)} target="_blank" rel="noopener">{a.repo} #{a.n}</a> — {a.title}</span>
+                <div class="act-meta">{a.state === 'merged' ? 'Merged' : 'Opened'} · {a.date}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <article class="readme" aria-labelledby="readme-heading">
+        <div class="readme-head">
+          <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.324a3.752 3.752 0 0 1 1.992-.574H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+          <span class="path"><b>hr1juldey</b>/README<span class="mono">.md</span></span>
+        </div>
+        <div class="markdown-body">
+          <p id="readme-heading">I build agent infrastructure and run it in production. Day job: the agent platform a 500-person organization runs daily — an MCP gateway over ~480 tool servers. Routing, token budgets, failure isolation, evaluation on real traffic. Token cost went down ~93% (15×) while usage went org-wide. Worst-case path: 3 minutes → 30-40 seconds; a later regression went back under 1.5s in ten days.</p>
+          <p>The rest of this page is my own work. Everything linked is public and runnable.</p>
+
+          <h2>Personal projects</h2>
+          <table>
+            <thead><tr><th>Project</th><th>What it is</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/drishyam-1">drishyam-1</a></td>
+                <td>Small-model decision engine on T5Gemma-2-270M: <strong>look once, decide many.</strong> One cached pass over the state; every question after that is a short parallel decode off the cache. v5-A shipped — receipt verification at <strong>95.89% / AUC 0.9878 / ECE 0.020</strong>, <strong>94.55% zero-shot</strong> on CORD (Indonesian receipts it never trained on), <strong>94.86%</strong> on ICDAR-2023 FindIt forgery claims — above the published VLM anchors on the same datasets (Qwen2-VL-72B 75.5, GPT-4o 81.3). It returns a calibrated decision, not extracted text; that is the product. Now scaling to 1B and 4B. [Skt. <em>drishyam</em>: "that which is seen"]</td>
+                <td>active — v5-A live on <a href="https://huggingface.co/riju279/drishyam-vision-decision-270m">Hugging Face</a>, walkthrough at <a href="https://drishyam.vercel.app">drishyam.vercel.app</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/histogate">HistoGate</a></td>
+                <td>Stain-invariant 9-class colorectal H&amp;E tissue classifier that refuses unfamiliar input instead of guessing — Beer-Lambert stain physics baked into training, k-NN familiarity gate, conformal prediction sets. External CRC-VAL-HE-7K: <strong>97.81%</strong>, above published probes at ~50× fewer parameters. The live demo runs on an on-demand GPU backend that wakes itself when someone lands on the page. The three failed training runs are published in the repo, including the negative distillation result.</td>
+                <td>shipped — <a href="https://histogate.vercel.app">live demo</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/Chintak">Chintak</a></td>
+                <td>LNCM research: <strong>liquid next-concept modeling for diff-based code editing</strong> — a CfC liquid cell carrying a constant-size concept state across NCM levels and denoising rounds, Δt-gated by the refinement schedule, trained on real code evolution (git history of mature pre-LLM repos). Codec frozen at <strong>90.55% window fidelity</strong> (retention gate PASS); 64M edit-head SFT done on judge-filtered trajectories; RL stage specified and gated, not run. Deterministic gates G0–G5, a CPU pytest referee as the style-invariant scorer, and the whole campaign run by an unattended prepare-consume-evaluate pipeline. [Skt. <em>chintak</em>: "the thinker"]</td>
+                <td>active research</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/ctx-gateway">ctx-gateway</a></td>
+                <td>The gateway pattern from my day job, rebuilt clean-room in public. Capability registry, per-task tool-subgraph routing, token budgets, failure isolation. Benchmark anyone can run: tool-definition payload, task success rate, p95 latency. Build log records what broke.</td>
+                <td>active — benchmark live</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/VerifAI">VerifAI</a></td>
+                <td>Fraud detection with self-supervised representation learning (JEPA-class). Precision/recall gates, not vibes.</td>
+                <td>active</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/avatar-engine">avatar-engine</a></td>
+                <td>Project AVANI body-control layer — the spinal cord to Hermes's prefrontal cortex.</td>
+                <td>research</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/openpencil">openpencil</a></td>
+                <td>Open-source AI-native vector design tool — concurrent agent teams drawing on one live canvas. Design-as-code.</td>
+                <td>prototype</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/Wapi_bot">Wapi_bot</a></td>
+                <td>WhatsApp booking assistant — FastAPI backend, rule-based workflows plus learned planning.</td>
+                <td>shipped</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/FairWorks_FairDOC">FairWorks_FairDOC</a></td>
+                <td>Healthcare documentation workflows for medical professionals. DevPost Responsible AI Hackathon.</td>
+                <td>90+ commits</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Older and smaller experiments — AgentX, omen, mimicus, the DSPy compounding agent — stay public too. Work is work.</p>
+
+          <h2>Upstream contributions</h2>
+          <p>I run these tools daily. When they break, I fix them where they live. Since mid-November 2026: <strong>6 merged PRs across 5 repositories</strong>, more in review.</p>
+          <ul>
+            <li><strong>huggingface/smolagents</strong> — <a href="https://github.com/huggingface/smolagents/pull/3206">PR #3206</a> <strong>merged</strong>: token accounting was skipping PlanningStep tokens; <a href="https://github.com/huggingface/smolagents/pull/3227">parser PR #3227</a> in review.</li>
+            <li><strong>huggingface/hf-mcp-server</strong> — <a href="https://github.com/huggingface/hf-mcp-server/pull/290">PR #290</a> <strong>merged</strong>: path-traversal hardening and upstream-failure classification.</li>
+            <li><strong>NousResearch/hermes-agent</strong> — <a href="https://github.com/NousResearch/hermes-agent/pull/162167">PR #162167</a> <strong>merged</strong>: netrc credential redaction and escaped-password handling, landed via a 14-commit salvage; four more in review (desktop idle-exit, credential-shape masking, plugin vision files).</li>
+            <li><strong>svs/compos</strong> — <a href="https://github.com/svs/compos/pull/19">PR #19</a>, <a href="https://github.com/svs/compos/pull/20">PR #20</a> <strong>merged</strong>: connector reporting, hotload daemon stability.</li>
+            <li><strong>CharMorph</strong> — <a href="https://github.com/seenbuklee/CharMorph/pull/2">PR #2</a> <strong>merged</strong>: hair-fitting crash on Blender 5.x from NumPy 2's NEP-50 uint8 wraparound. Found it rigging characters on 5.2 daily, fixed it in the library.</li>
+            <li><strong>In review:</strong> 13 Trail-Code PRs (MCP tool matching, search, guards — each tied to a filed issue), <a href="https://github.com/huggingface/tau/pull/817">tau #817</a>, <a href="https://github.com/svs/compos/pull/22">compos #22</a>.</li>
+          </ul>
+
+          <h2>Background</h2>
+          <p>Medical and motion AI since 2019 — posture detection, gait analysis, joint loading on CMU motion-capture data. Agents and LLM systems since 2025. Along the way I trained small models (16–200 MB) for tool selection: shipped, measured, rolled back — below ~500 tools, deterministic routing wins on reward-to-effort. The rollback stays in the story because it was the measurement that mattered.</p>
+          <p><strong>Currently:</strong> running drishyam-1's gate ladder (v5-A live on Hugging Face, 1B/4B scaling underway), building the Chintak LNCM campaign, and keeping the upstream PR queue moving (Trail-Code, hermes-agent, HF).</p>
+          <p><strong>How I work:</strong> every system gets a gate that can fail and a number that can be read. Measured, not felt.</p>
+
+          <hr />
+          <p>I do this work either way. If it is useful to you:</p>
+          <p class="contact"><a href="mailto:phant0mhriju@gmail.com">phant0mhriju@gmail.com</a> · <a href="https://www.linkedin.com/in/dey-h-ml972">LinkedIn</a> · <a href="https://github.com/hr1juldey">GitHub</a> · <a href="https://huggingface.co/riju279">Hugging Face</a></p>
+        </div>
+      </article>
+    </main>
   </div>
-</section>
 
-<hr class="rule" />
-
-<section>
-  <h2>type<br>specimen</h2>
-  <div class="note">
-    <div class="hg">
-      <div>
-        <span class="n">DRISHYAM · RECEIPT DECISION MODEL · SHIPPED</span>
-        <h3>It looks at a receipt once, then answers anything.</h3>
-        <p>A 270M-parameter verification model. First version: a <b>coin flip at 51.25%</b>,
-        <span class="r">the balance “cure” scored 49.91% by learning to always say no</span> — the current
-        champion reads a receipt once, caches 256 vectors, and measures <b>95.89% with ECE 0.0203</b>
-        on the official 400-receipt pool. Six minutes of training on one RTX 3060. Every failure is
-        published in the ledger, and the computation is walkable in 3D at drishyam.vercel.app.</p>
-        <div class="readout">
-          <span><i>acc</i><b>95.89%</b></span>
-          <span><i>auc</i><b>0.9878</b></span>
-          <span><i>ece</i><b>0.0203</b></span>
-          <span><i>train</i><b>6 min</b></span>
-          <span><i>cache</i><b>3.81×</b></span>
-        </div>
-        <div class="acts">
-          <a href="https://drishyam.vercel.app" target="_blank" rel="noopener">live walkthrough ↗</a>
-          <a href="https://huggingface.co/datasets/riju279/sroie-verification-v1" target="_blank" rel="noopener">benchmark (rows, not images) ↗</a>
-          <a href="https://github.com/hr1juldey/drishyam-1" target="_blank" rel="noopener">source + ledger ↗</a>
-        </div>
-      </div>
-      <div class="graph">
-        <svg viewBox="0 0 150 170" aria-hidden="true">
-          <path d="M 20 150 C 60 150 40 96 78 92 L 78 30 M 20 60 C 50 62 30 120 78 96 L 130 92" />
-          <circle cx="20" cy="150" r="3.5"/><circle cx="20" cy="60" r="3"/>
-          <circle cx="78" cy="30" r="4"/><circle cx="78" cy="94" r="5"/><circle cx="130" cy="92" r="3.5"/>
-        </svg>
-        <div class="gcap">one look, cached,<br>then many verdicts</div>
-      </div>
-    </div>
-    <div class="hg">
-      <div>
-        <span class="n">HISTOGATE · STAIN-INVARIANT TISSUE CLASSIFIER · SHIPPED</span>
-        <h3>It declines tissue it doesn't recognize.</h3>
-        <p>A 9-class colorectal H&amp;E classifier. First version: <b>97% on its own data</b>,
-        <span class="r">78% on a hospital it never saw</span> — the stain problem. Fixed with Beer–Lambert
-        absorbance physics in training, a k-NN familiarity gate, conformal sets on top.
-        Served live from my own GPU; three failed training runs published in the repo.</p>
-        <div class="readout">
-          <span><i>macro_f1</i><b>0.9781</b></span>
-          <span><i>ece</i><b>0.0064</b></span>
-          <span><i>ood_auroc</i><b>0.9763</b></span>
-          <span><i>size</i><b>51×↓</b></span>
-          <span><i>speed</i><b>455.9/s</b></span>
-        </div>
-        <div class="acts">
-          <a href="https://histogate.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
-          <a href="https://github.com/hr1juldey/histogate" target="_blank" rel="noopener">source + failure log ↗</a>
-          <a href="https://github.com/hr1juldey/histogate/releases/download/v1.0/histogate_walkthrough_voiced_v5.mp4" target="_blank" rel="noopener">walkthrough ↗</a>
-        </div>
-        <div class="plates">
-          <figure><img src="/fig2a.png" alt="cell-dense region" /><figcaption>fig. 2a — cell-dense<br>≈ 100 µm · native</figcaption></figure>
-          <figure><img src="/fig2b.png" alt="adipose region" /><figcaption>fig. 2b — adipose<br>≈ 100 µm · native</figcaption></figure>
-          <figure><img src="/fig2c.png" alt="stroma margin" /><figcaption>fig. 2c — margin<br>≈ 100 µm · native</figcaption></figure>
-        </div>
-      </div>
-      <div class="graph">
-        <svg viewBox="0 0 150 170" aria-hidden="true">
-          <path d="M 20 150 L 62 96 L 20 60 M 62 96 L 110 118 L 138 84 M 62 96 L 96 34 L 138 22" />
-          <circle cx="20" cy="150" r="3.5"/><circle cx="62" cy="96" r="5"/>
-          <circle cx="20" cy="60" r="3"/><circle cx="110" cy="118" r="4"/><circle cx="96" cy="34" r="3.5"/>
-        </svg>
-        <div class="gcap">familiarity gate,<br>k-NN, watching</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="mono">phant0mhriju@gmail.com</span>
-  <span class="mono"><a href="https://github.com/hr1juldey">github</a> · <a href="https://www.linkedin.com/in/dey-h-ml972">linkedin</a></span>
-</footer>
+  <footer class="site-footer">
+    <svg class="octicon mark" width="24" height="24" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.27-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    <nav aria-label="Footer">
+      <a href="https://github.com/hr1juldey">GitHub</a>
+      <a href="https://huggingface.co/riju279">Hugging Face</a>
+      <a href="https://www.linkedin.com/in/dey-h-ml972">LinkedIn</a>
+      <a href="mailto:phant0mhriju@gmail.com">Email</a>
+    </nav>
+    <span class="disclosure">hr1juldey.vercel.app — a personal portfolio styled after github.com. Not affiliated with GitHub. Contribution data from the GitHub API, 2026-12-05.</span>
+  </footer>
 </div>
-<script>
-  const tog = document.getElementById('tog');
+
+<script is:inline>
+  const btn = document.getElementById('themeBtn');
   const root = document.documentElement;
-  const label = () => tog.textContent = root.dataset.theme === 'dark' ? '☀ light' : '☾ dark';
-  label();
-  tog.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('theme', root.dataset.theme);
-    label();
   });
 </script>
 </body>

@@ -481,13 +481,18 @@ a:hover{color:var(--accent-hover)}
           <span class="path"><b>hr1juldey</b>/README<span class="mono">.md</span></span>
         </div>
         <div class="markdown-body">
-          <p id="readme-heading">I build agent infrastructure and run it in production. Day job: the agent platform a 500-person organization runs daily — an MCP gateway over ~480 tool servers. Routing, token budgets, failure isolation, evaluation on real traffic. Token cost went down ~93% (15×) while usage went org-wide. Worst-case path: 3 minutes → 30-40 seconds; a later regression went back under 1.5s in ten days.</p>
+          <p id="readme-heading">I build agent infrastructure and run it in production. Day job: the agent platform a 500-person organization runs daily — an MCP gateway over ~480 tool servers. Routing, token budgets, failure isolation, evaluation on real traffic. Developer adoption is the KPI I report against: token cost went down ~93% (15×) while usage went org-wide. Worst-case path: 3 minutes → 30-40 seconds; a later regression went back under 1.5s in ten days.</p>
           <p>The rest of this page is my own work. Everything linked is public and runnable.</p>
 
           <h2>Personal projects</h2>
           <table>
             <thead><tr><th>Project</th><th>What it is</th><th>Status</th></tr></thead>
             <tbody>
+              <tr>
+                <td><a href="https://github.com/hr1juldey/Chintak">Chintak</a></td>
+                <td>Code-editing model built on next concept modeling: a frozen Qwen2.5-Coder-1.5B body reads the code, and a 205M-parameter codebook turns each 1,024-token page into 5,109 codes in 32 levels and back at <strong>99.30 / 98.69 / 99.68% token-exact</strong> (Python / C / Rust; whole-page exact 35.2%) — <strong>2.26B tokens in 58 hours on one RTX 3060 12GB</strong>, every run tracked in MLflow, every failure dated in the repo. The writer that emits the edited page's codes one level at a time — never one token at a time, graded by running the project's own tests — is in its first training nights. [Skt. <em>chintak</em>: "the thinker"]</td>
+                <td>active — codebook trained, writer iterating</td>
+              </tr>
               <tr>
                 <td><a href="https://github.com/hr1juldey/drishyam-1">drishyam-1</a></td>
                 <td>Small-model decision engine on T5Gemma-2-270M: <strong>look once, decide many.</strong> One cached pass over the state; every question after that is a short parallel decode off the cache. v5-A shipped — receipt verification at <strong>95.89% / AUC 0.9878 / ECE 0.020</strong>, <strong>94.55% zero-shot</strong> on CORD (Indonesian receipts it never trained on), <strong>94.86%</strong> on ICDAR-2023 FindIt forgery claims — above the published VLM anchors on the same datasets (Qwen2-VL-72B 75.5, GPT-4o 81.3). It returns a calibrated decision, not extracted text; that is the product. Now scaling to 1B and 4B. [Skt. <em>drishyam</em>: "that which is seen"]</td>
@@ -498,11 +503,7 @@ a:hover{color:var(--accent-hover)}
                 <td>Stain-invariant 9-class colorectal H&amp;E tissue classifier that refuses unfamiliar input instead of guessing — Beer-Lambert stain physics baked into training, k-NN familiarity gate, conformal prediction sets. External CRC-VAL-HE-7K: <strong>97.81%</strong>, above published probes at ~50× fewer parameters. The live demo runs on an on-demand GPU backend that wakes itself when someone lands on the page. The three failed training runs are published in the repo, including the negative distillation result.</td>
                 <td>shipped — <a href="https://histogate.vercel.app">live demo</a></td>
               </tr>
-              <tr>
-                <td><a href="https://github.com/hr1juldey/Chintak">Chintak</a></td>
-                <td>LNCM research: <strong>liquid next-concept modeling for diff-based code editing</strong> — a CfC liquid cell carrying a constant-size concept state across NCM levels and denoising rounds, Δt-gated by the refinement schedule, trained on real code evolution (git history of mature pre-LLM repos). Codec frozen at <strong>90.55% window fidelity</strong> (retention gate PASS); 64M edit-head SFT done on judge-filtered trajectories; RL stage specified and gated, not run. Deterministic gates G0–G5, a CPU pytest referee as the style-invariant scorer, and the whole campaign run by an unattended prepare-consume-evaluate pipeline. [Skt. <em>chintak</em>: "the thinker"]</td>
-                <td>active research</td>
-              </tr>
+
               <tr>
                 <td><a href="https://github.com/hr1juldey/ctx-gateway">ctx-gateway</a></td>
                 <td>The gateway pattern from my day job, rebuilt clean-room in public. Capability registry, per-task tool-subgraph routing, token budgets, failure isolation. Benchmark anyone can run: tool-definition payload, task success rate, p95 latency. Build log records what broke.</td>
@@ -550,7 +551,7 @@ a:hover{color:var(--accent-hover)}
 
           <h2>Background</h2>
           <p>Medical and motion AI since 2019 — posture detection, gait analysis, joint loading on CMU motion-capture data. Agents and LLM systems since 2025. Along the way I trained small models (16–200 MB) for tool selection: shipped, measured, rolled back — below ~500 tools, deterministic routing wins on reward-to-effort. The rollback stays in the story because it was the measurement that mattered.</p>
-          <p><strong>Currently:</strong> running drishyam-1's gate ladder (v5-A live on Hugging Face, 1B/4B scaling underway), building the Chintak LNCM campaign, and keeping the upstream PR queue moving (Trail-Code, hermes-agent, HF).</p>
+          <p><strong>Currently:</strong> training Chintak's writer (codebook done for this stage: 99.2% token-exact on 2.26B tokens, one RTX 3060), scaling drishyam-1 to 1B/4B, and keeping the upstream PR queue moving (Trail-Code, hermes-agent, HF).</p>
           <p><strong>How I work:</strong> every system gets a gate that can fail and a number that can be read. Measured, not felt.</p>
 
           <hr />

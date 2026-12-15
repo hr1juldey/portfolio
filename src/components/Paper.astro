@@ -1,0 +1,82 @@
+---
+// One column, one vocabulary (heading, paragraph, row, link). Every page of the site wears this.
+const { title, description = '' } = Astro.props;
+const nav = [
+  { label: 'Work', href: '/#work' },
+  { label: 'Writing', href: '/writing/' },
+  { label: 'Before', href: '/#before' },
+  { label: 'Story', href: '/storyboard/' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+  <style is:global>
+    /*! Hallmark · shape: one reading column, sections stacked under one rule line · genre: editorial · theme: custom (a paper, not a page) · job: say who, what is built, what is written, where it was learned, where to write · hero: the name and one sentence · nav: four words · footer: one line · imagery: none but the face on the story · signature: rows that are only a name, a date and one line */
+    :root { color-scheme: light; --paper: #f7f4ee; --ink: #1c1a17; --muted: #6b665e; --rule: #d6d0c4; --accent: #2b4acb; --serif: "Newsreader", ui-serif, Georgia, serif; --sans: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+    a:hover { border-color: var(--ink); }
+    a:active { color: var(--accent); border-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 680px; margin-inline: auto; padding-inline: 20px; }
+    .top { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--rule); z-index: 3; font-family: var(--sans); }
+    .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 3.25rem; font-size: 0.95rem; }
+    .top nav a { border: 0; color: var(--muted); margin-left: 1.2rem; }
+    .top .home { border: 0; color: var(--ink); font-weight: 500; }
+    .top a:hover { color: var(--ink); }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 6vw, 3.9rem); line-height: 1.05; letter-spacing: -0.01em; margin: 5.5rem 0 1.1rem; text-wrap: balance; }
+    h2 { font-family: var(--serif); font-weight: 500; font-size: 2.1rem; line-height: 1.1; margin: 0 0 1.1rem; text-wrap: balance; }
+    p { margin: 0 0 1rem; text-wrap: pretty; }
+    .lead { font-family: var(--serif); font-size: 1.36rem; line-height: 1.45; }
+    .note { color: var(--muted); font-family: var(--sans); font-size: 0.95rem; }
+    section { padding: 2.8rem 0 3rem; border-top: 1px solid var(--rule); }
+    section.hero { border-top: 0; padding-bottom: 3.4rem; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; padding: 0.9rem 0; }
+    .row a { border: 0; }
+    .row .name { font-family: var(--serif); font-size: 1.42rem; line-height: 1.3; }
+    .row .meta { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 0.4rem; }
+    .row .line { grid-column: 1 / -1; color: var(--muted); margin: 0.25rem 0 0; font-size: 1rem; max-width: 56ch; }
+    .more { display: inline-block; margin-top: 0.6rem; font-size: 1rem; }
+    .more span { color: var(--muted); }
+    .elsewhere { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+    .prose { font-size: 1.2rem; max-width: 610px; }
+    .prose h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin: 4rem 0 0.8rem; }
+    .prose h2 { font-size: 1.6rem; margin: 2.4rem 0 0.8rem; }
+    .prose h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 2rem 0 0.6rem; }
+    .prose pre { font-family: var(--mono); font-size: 0.88rem; line-height: 1.5; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; overflow-x: auto; margin: 1.2rem 0; }
+    .prose code { font-family: var(--mono); font-size: 0.9em; }
+    .prose :not(pre) > code { background: var(--rule); padding: 0.05em 0.3em; border-radius: 4px; }
+    .prose img { max-width: 100%; height: auto; display: block; margin: 1.2rem 0; }
+    .prose blockquote { margin: 1.2rem 0; padding-left: 1.2rem; border-left: 2px solid var(--rule); color: var(--muted); }
+    .prose ul, .prose ol { padding-left: 1.4rem; }
+    .byline { color: var(--muted); font-family: var(--sans); font-size: 0.95rem; font-variant-numeric: tabular-nums; margin-bottom: 2rem; }
+    footer .wrap { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; padding-block: 1.4rem 2.6rem; }
+    @media (max-width: 600px) { h1 { margin-top: 3.5rem; } .top .wrap { font-size: 0.85rem; } .top nav a { margin-left: 0.8rem; } .row { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="Site">
+    <div class="wrap">
+      <a class="home" href="/">Hrijul Dey</a>
+      <nav>{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    </div>
+  </nav>
+  <main class="wrap">
+    <slot />
+  </main>
+  <footer><div class="wrap">&copy; 2026 Hrijul Dey &middot; Thane</div></footer>
+</body>
+</html>

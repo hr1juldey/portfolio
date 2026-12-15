@@ -1,0 +1,86 @@
+---
+// Scene "receipt". The picture lives in the SVG below and in the seek function. Keep the caption block as it is.
+---
+<div class="scene" data-scene="receipt" data-h="220" style="height: 220vh">
+  <div class="scene-sticky">
+    <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A receipt read once; six claims answered with probabilities">
+    </svg>
+    <div class="scene-line">
+      <h2 class="scene-title">It reads a receipt once and tells you how sure it is.</h2>
+      <p class="scene-one">Most models answer anyway. This one gives a probability you can threshold, and it runs on a desk.</p>
+      <div class="scene-go">
+        <a href="https://github.com/hr1juldey/drishyam-1">the repo, with the failed runs</a>
+        <span class="scene-count">95.89% on a public benchmark of receipts</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { register, ramp, easeOut, clamp01, must, el } from '../../scripts/s2d';
+
+  const root = document.querySelector('[data-scene="receipt"]');
+  if (root) {
+    const svg = must(root, 'svg.scene-svg');
+
+    // Paper receipt with a torn bottom edge, standing at the left third.
+    const torn = 'M140 100 L340 100 L340 556 L326 566 L312 556 L298 568 L284 558 L270 566 L256 556 L242 566 L228 556 L214 568 L200 558 L186 566 L172 556 L158 566 L140 556 Z';
+    el('path', { d: torn, fill: 'var(--paper-2)', stroke: 'var(--rule)', 'stroke-width': 2 }, svg);
+
+    // Grey bars standing in for lines of printed text.
+    const barWidths = [160, 150, 168, 140, 158, 132, 160, 148];
+    barWidths.forEach((w, i) => {
+      el('rect', { x: 162, y: 140 + i * 36, width: w, height: 10, rx: 5, fill: 'var(--rule)' }, svg);
+    });
+    // One darker total bar near the bottom.
+    el('rect', { x: 162, y: 470, width: 158, height: 14, rx: 6, fill: 'var(--muted)' }, svg);
+
+    // The one look: a thin cobalt scan line travels down the receipt once.
+    const scan = el('rect', { x: 132, y: 100, width: 216, height: 3, rx: 1.5, fill: 'var(--cobalt)', opacity: 0 }, svg);
+
+    // Six claim rows to the right: claim bar, verdict box, probability bar, number.
+    const verdicts = [true, false, true, true, false, true];
+    const lengths = [0.9, 0.85, 0.95, 0.8, 0.9, 0.97];
+    const rows = verdicts.map((ok, i) => {
+      const y = 150 + i * 76;
+      const g = el('g', {}, svg);
+      el('rect', { x: 460, y: y - 6, width: 180, height: 12, rx: 6, fill: 'var(--rule)' }, g);
+      const box = el('rect', { x: 690, y: y - 11, width: 22, height: 22, rx: 4, fill: 'transparent', stroke: 'var(--muted)', 'stroke-width': 2 }, g);
+      el('rect', { x: 742, y: y - 4, width: 300, height: 8, rx: 4, fill: 'var(--paper-2)', stroke: 'var(--rule)', 'stroke-width': 1 }, g);
+      const fillBar = el('rect', { x: 742, y: y - 4, width: 0, height: 8, rx: 4, fill: ok ? 'var(--pass)' : 'var(--fail)', opacity: 0 }, g);
+      const num = el('text', { x: 742, y: y + 14, 'font-family': 'var(--mono)', 'font-size': 18, fill: 'var(--ink)', opacity: 0 }, g);
+      num.textContent = '0.0';
+      return { box, fillBar, num, ok, len: lengths[i] };
+    });
+
+    // Closing rule and the calibrated line.
+    const under = el('line', { x1: 460, y1: 622, x2: 460, y2: 622, stroke: 'var(--ink)', 'stroke-width': 2 }, svg);
+    const calLine = el('text', { x: 460, y: 656, 'font-family': 'var(--sans)', 'font-size': 20, fill: 'var(--muted)', opacity: 0 }, svg);
+    calLine.textContent = 'calibrated: when it says 90, it is right 9 times in 10';
+
+    register('receipt', (p) => {
+      // Scan line: one pass down the receipt between p 0 and 0.18.
+      const scanT = clamp01(p / 0.18);
+      scan.setAttribute('y', String(100 + 456 * scanT));
+      scan.setAttribute('opacity', String(p > 0 && p < 0.18 ? 1 : 0));
+
+      // Rows answer one after another across p 0.2 to 0.75.
+      const slot = 0.55 / 6;
+      rows.forEach((row, i) => {
+        const t = easeOut(ramp(p, 0.2 + i * slot, 0.2 + (i + 1) * slot));
+        row.fillBar.setAttribute('width', String(300 * row.len * t));
+        row.fillBar.setAttribute('opacity', String(t));
+        row.box.setAttribute('fill', t > 0.5 ? (row.ok ? 'var(--pass)' : 'var(--fail)') : 'transparent');
+        row.box.setAttribute('stroke', t > 0.5 ? (row.ok ? 'var(--pass)' : 'var(--fail)') : 'var(--muted)');
+        row.num.textContent = (row.len * 100).toFixed(1);
+        row.num.setAttribute('x', String(742 + 300 * row.len * t + 12));
+        row.num.setAttribute('opacity', String(t > 0.6 ? 1 : 0));
+      });
+
+      // Closing rule draws in from the left, then the calibrated line fades in.
+      const ruleT = easeOut(ramp(p, 0.78, 0.9));
+      under.setAttribute('x2', String(460 + 620 * ruleT));
+      calLine.setAttribute('opacity', String(ramp(p, 0.88, 1)));
+    });
+  }
+</script>

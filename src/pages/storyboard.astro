@@ -1,0 +1,229 @@
+---
+// The story, told in 2D: nine scenes, each the thing itself at work, one line under it.
+import Mcp from '../components/s2d/Mcp.astro';
+import Receipt from '../components/s2d/Receipt.astro';
+import Routing from '../components/s2d/Routing.astro';
+import Laws from '../components/s2d/Laws.astro';
+
+const chapters = [
+  { n: 1, id: 'knee', title: 'The knee' },
+  { n: 2, id: 'sketch', title: 'The drawing' },
+  { n: 3, id: 'mcp', title: 'The protocol' },
+  { n: 4, id: 'slide', title: 'The slide' },
+  { n: 5, id: 'receipt', title: 'The receipt' },
+  { n: 6, id: 'code', title: 'The page' },
+  { n: 7, id: 'routing', title: 'The rollback' },
+  { n: 8, id: 'laws', title: 'How I work' },
+  { n: 9, id: 'now', title: 'Now' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hrijul Dey: the story, in nine scenes</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+  <style is:global>
+    /* Hallmark · shape: nine full screens, one object each, scroll is the clock · genre: editorial · theme: custom (a storyboard, not a page) · job: judge the story
+     * hero: the doorway, face and one sentence · nav: a chapter rail on the right, numbers only · footer: the last scene · imagery: built, one photograph · signature: the slide refusing a patch
+     * axes: light/low-contrast-serif/warm · posture: quiet · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · waive 44b · the doorway shows the face, the sentence and the action in the first screen; the scenes do not scroll by design, the visitor does */
+    /* Hallmark · critique: P4 H4 E4 S5 R4 V4 · weakest: E, nine hand built pictures risk drift; fixed by one shared frame, one caption shape, one clock */
+    :root {
+      color-scheme: light;
+      --paper: #f7f4ee; --paper-2: #efece4; --ink: #1c1a17; --muted: #6b665e; --rule: #d6d0c4; --accent: #2b4acb; --cobalt: #2b4acb; --pass: #246a4d; --fail: #b5382a;
+      --serif: "Newsreader", ui-serif, Georgia, serif; --sans: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: ui-monospace, "DejaVu Sans Mono", Menlo, monospace;
+      --gutter: clamp(20px, 5vw, 72px);
+      --frame: 1200px; /* the page never runs edge to edge */
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.1875rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:active { color: var(--accent); }
+    h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    svg text { user-select: none; }
+
+    .door { min-height: 100svh; width: 100%; max-width: var(--frame); margin-inline: auto; display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding: 4rem var(--gutter); }
+    .door img { width: clamp(150px, 22vw, 280px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; display: block; }
+    .door h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+    .door .one { font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.9rem); max-width: 28ch; }
+    .door .begin { font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 2px; display: inline-block; font-size: 1.125rem; }
+    .door .begin:hover { color: var(--accent); border-color: var(--accent); }
+    .door .now { color: var(--muted); font-size: 1rem; }
+
+    .scene { position: relative; }
+    .scene-sticky { position: sticky; top: 0; width: 100%; max-width: var(--frame); margin-inline: auto; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, auto); padding: 1rem var(--gutter) 1.6rem; overflow: hidden; }
+    .scene-svg { width: 100%; height: 100%; display: block; }
+    /* A paper's caption: one column, flush left, under the figure. */
+    .scene-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; justify-items: start; padding-top: 0.7rem; border-top: 1px solid var(--rule); text-align: left; }
+    .scene-title { font-size: clamp(1.7rem, 2.6vw, 2.6rem); max-width: 40ch; text-wrap: pretty; }
+    .scene-side { display: grid; gap: 0.5rem; justify-items: start; }
+    .scene-one { font-family: var(--serif); font-size: clamp(1.15rem, 1.4vw, 1.4rem); max-width: 58ch; }
+    .scene-go { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 1rem; }
+    .scene-count { color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+    /* The road: one line from the doorway to the last scene; each scene hangs off it, bridges carry it between scenes. */
+    .door { position: relative; }
+    .door::after { content: ''; position: absolute; left: 24px; bottom: 0; height: 28svh; width: 2px; background: var(--ink); }
+    .scene { --p: 0; }
+    .scene::after { content: ''; position: absolute; left: calc(max(0px, (100% - var(--frame)) / 2) + 24px); top: 100svh; bottom: 0; width: 2px; background: var(--ink); }
+    .scene-sticky::before { content: ''; position: absolute; left: 24px; top: 0; height: 100%; width: 2px; background: var(--ink); }
+    .scene-svg { overflow: visible; }
+    .node { position: absolute; left: 24px; top: var(--node-y, 50%); transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 0.95rem; line-height: 1; z-index: 2; }
+    .node:hover { color: var(--paper); background: var(--ink); }
+    .scene.lit .node { color: var(--paper); background: var(--ink); }
+    .bridge { position: relative; width: 100%; max-width: var(--frame); margin-inline: auto; min-height: 46svh; display: grid; align-content: center; padding: 3rem var(--gutter) 3rem calc(var(--gutter) + 2.5rem); }
+    .bridge::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+    .bridge p { font-family: var(--serif); font-size: clamp(1.25rem, 1.7vw, 1.6rem); max-width: 30ch; }
+    .scene-plain { position: relative; }
+    .scene-plain::before { content: ''; position: absolute; left: 24px; top: 0; height: 42%; width: 2px; background: var(--ink); }
+    .scene-plain .node { top: 42%; background: var(--ink); color: var(--paper); }
+    .scene-plain { min-height: 70svh; width: 100%; max-width: var(--frame); margin-inline: auto; display: grid; align-content: center; gap: 1.4rem; padding: 4rem var(--gutter); }
+    .scene-plain h2 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+    .scene-plain .one { font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.9rem); max-width: 30ch; }
+    .scene-plain a.mail { font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 2px; display: inline-block; justify-self: start; font-size: 1.125rem; }
+
+    @media (max-width: 900px) {
+      .door::after, .scene::after, .scene-sticky::before, .bridge::before, .scene-plain::before { display: none; }
+      .node { position: static; transform: none; margin-bottom: 0.5rem; justify-self: start; }
+      .road-branch { display: none; }
+      .bridge { padding-left: var(--gutter); min-height: 36svh; }
+      .scene-sticky { padding-bottom: 1.4rem; }
+      .scene-title { font-size: clamp(1.5rem, 5.5vw, 2.2rem); }
+      .scene-one { font-size: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="door" id="top">
+      <img src="/me.jpg" alt="Hrijul Dey" width="280" height="280" />
+      <h1>Hrijul Dey</h1>
+      <p class="one">I train small models that know when they are wrong and publish the failed runs so you can skip them.</p>
+      <a class="begin" href="#knee">Begin the story</a>
+      <p class="now">Now: training the writer that edits code one level at a time. December 2026.</p>
+    </section>
+
+    <div class="scene" data-scene="knee" data-h="220" style="height: 220vh" id="knee">
+      <div class="scene-sticky">
+        <span class="scene-number">1 of 9</span>
+        <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A leg walking; a load arrow measured at the knee on every stride"></svg>
+        <div class="scene-line">
+          <h2 class="scene-title">I could not see inside a knee.</h2>
+          <div class="scene-side">
+            <p class="scene-one">You cannot watch a joint work, so we measured it from outside. I still use that trick on models.</p>
+            <div class="scene-go">
+              <a href="http://mocap.cs.cmu.edu/">the motion-capture data it was measured on</a>
+              <span class="scene-count">Biomedical R&amp;D, 2019 to 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>A number was not enough. I wanted to see the joint itself.</p></aside>
+
+    <div class="scene" data-scene="sketch" data-h="200" style="height: 200vh" id="sketch">
+      <div class="scene-sticky">
+        <span class="scene-number">2 of 9</span>
+        <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A technical drawing of the same joint, drawn line by line, then shaded, then the load arrow"></svg>
+        <div class="scene-line">
+          <h2 class="scene-title">So I learned to draw it.</h2>
+          <div class="scene-side">
+            <p class="scene-one">A drawing has to be true; a scientist will catch it. I draw every system before I build it.</p>
+            <div class="scene-go">
+              <a href="https://github.com/seenbuklee/CharMorph/pull/2">a rigging fix I still ship</a>
+              <span class="scene-count">3D and scientific illustration, 2021 to 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>Drawing is looking from outside. Then came a protocol nobody had drawn yet.</p></aside>
+
+    <div id="mcp">
+      <Mcp />
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>Shipping fast is easy. The hard part is knowing when the model is wrong.</p></aside>
+    <div class="scene" data-scene="slide" data-h="220" style="height: 220vh" id="slide">
+      <div class="scene-sticky">
+        <span class="scene-number">4 of 9</span>
+        <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A tissue slide read patch by patch; a pale region is refused as unknown"></svg>
+        <div class="scene-line">
+          <h2 class="scene-title">My release gate failed its own model three times. That is why I trust it.</h2>
+          <div class="scene-side">
+            <p class="scene-one">A model that can say it does not know is safer than one that always answers.</p>
+            <div class="scene-go">
+              <a href="https://github.com/hr1juldey/histogate">the repo, with all three failed runs</a>
+              <span class="scene-count">The slide is drawn; 97.81% on 7,000 public patches is measured.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>A gate that refuses needs a model that knows how sure it is.</p></aside>
+
+    <div id="receipt">
+      <Receipt />
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>Sure answers are one thing. A whole page right is another.</p></aside>
+
+    <div class="scene" data-scene="code" data-h="240" data-branch="50" style="height: 240vh" id="code">
+      <div class="scene-sticky">
+        <span class="scene-number">6 of 9</span>
+        <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A code page read into 48 levels of concepts and written back; two grids of a hundred squares show 99 tokens right and 35 pages whole"></svg>
+        <div class="scene-line">
+          <h2 class="scene-title">99.30% of tokens come back right. Only 35.2% of pages do.</h2>
+          <div class="scene-side">
+            <p class="scene-one">I show both numbers: the big one flatters, the small one is true.</p>
+            <div class="scene-go">
+              <a href="https://github.com/hr1juldey/Chintak">the repo, with the failure log</a>
+              <span class="scene-count">306M parameters, trained in 58 hours on one RTX 3060</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>Then the tools a model calls. Routing them was the next surprise.</p></aside>
+
+    <div id="routing">
+      <Routing />
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>The rule won and nobody minded. That is how I like to work.</p></aside>
+    <div id="laws">
+      <Laws />
+    </div>
+
+    <aside class="bridge" aria-label="Road to the next scene"><p>That is the whole road. Here is where it is now.</p></aside>
+
+    <section class="scene-plain" id="now">
+      <span class="node" aria-label="Scene 9 of 9">9</span>
+      <h2>Now.</h2>
+      <p class="one">I do this work either way. Take what is useful. If you want to work together, write.</p>
+      <a class="mail" href="https://linkedin.com/in/dey-h-ml972">Write on LinkedIn</a>
+      <p class="now" style="color: var(--muted); font-size: 1rem">Also on <a href="https://github.com/hr1juldey">GitHub</a>, <a href="https://huggingface.co/riju279">Hugging Face</a> and <a href="https://dev.to/hr1juldey">dev.to</a>.</p>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/s2d';
+    import '../scripts/s2d-scenes-a';
+  </script>
+</body>
+</html>

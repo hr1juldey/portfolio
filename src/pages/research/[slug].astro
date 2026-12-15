@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Paper from '../../components/Paper.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('research');
+  return items.map((p) => ({ params: { slug: p.id }, props: { item: p } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Paper title={`${item.data.title} | Hrijul Dey`} description={item.data.excerpt}>
+  <article class="prose">
+    <h1>{item.data.title}</h1>
+    <p class="byline">{fmt(item.data.date)} &middot; {item.data.status}</p>
+    {item.data.repo && <p class="note"><a href={item.data.repo}>The repository</a></p>}
+    <Content />
+  </article>
+  <p><a href="/research/">All research</a></p>
+</Paper>

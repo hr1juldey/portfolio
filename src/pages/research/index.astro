@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Paper from '../../components/Paper.astro';
+
+const items = (await getCollection('research')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Paper title="Research | Hrijul Dey" description="Longer pieces tied to a repository: the model, the gate, and the failure log.">
+  <section class="hero">
+    <h1>Research</h1>
+    <p class="lead">Longer pieces tied to a repository: the model, the gate, and the failure log.</p>
+  </section>
+  <section>
+    {items.map((p) => (
+      <div class="row">
+        <a class="name" href={`/research/${p.id}/`}>{p.data.title}</a>
+        <span class="meta">{fmt(p.data.date)} &middot; {p.data.status}</span>
+        {p.data.excerpt && <p class="line">{p.data.excerpt}</p>}
+      </div>
+    ))}
+  </section>
+</Paper>

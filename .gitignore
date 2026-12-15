@@ -1,2 +1,4 @@
 .vercel
 logs/
+node_modules/
+.vercel/output/

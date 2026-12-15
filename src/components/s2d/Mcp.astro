@@ -1,0 +1,122 @@
+---
+// Scene "mcp". The picture lives in the SVG below and in the seek function. Keep the caption block as it is.
+---
+<div class="scene" data-scene="mcp" data-h="220" data-branch="90" style="height: 220vh">
+  <div class="scene-sticky">
+    <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A request travelling through four tools to a booked test ride">
+    </svg>
+    <div class="scene-line">
+      <h2 class="scene-title">Three months after MCP shipped, we built a marketplace on it.</h2>
+      <p class="scene-one">You learn a protocol by shipping with it, not by reading the spec. Ours booked test rides in February 2025.</p>
+      <div class="scene-go">
+        <a href="https://github.com/hr1juldey/Lilyput">what we built</a>
+        <span class="scene-count">February 2025</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { register, ramp, easeInOut, must, el } from '../../scripts/s2d';
+
+  const root = document.querySelector('[data-scene="mcp"]');
+  if (root) {
+    const svg = must(root, 'svg.scene-svg');
+
+    const req = { x: 140, y: 350, r: 46 };
+    const tool = { x: 480, w: 200, h: 56 };
+    const cys = [150, 270, 390, 510];
+    const names = ['search', 'stock', 'booking', 'calendar'];
+    const out = { x: 880, y: 315, w: 240, h: 70 };
+
+    // Lines: request to each tool, each tool to the right node.
+    const lineEls: Array<[SVGLineElement, number]> = [];
+    cys.forEach((cy) => {
+      const a = el('line', { x1: req.x, y1: req.y, x2: tool.x, y2: cy, stroke: 'var(--rule)', 'stroke-width': 1.5 }, svg);
+      const b = el('line', { x1: tool.x + tool.w, y1: cy, x2: out.x, y2: out.y + out.h / 2, stroke: 'var(--rule)', 'stroke-width': 1.5 }, svg);
+      lineEls.push([a, Math.hypot(tool.x - req.x, cy - req.y)], [b, Math.hypot(out.x - tool.x - tool.w, out.y + out.h / 2 - cy)]);
+    });
+
+    // Nodes.
+    const reqCircle = el('circle', { cx: req.x, cy: req.y, r: req.r, fill: 'var(--paper-2)', stroke: 'var(--rule)', 'stroke-width': 2, opacity: 0 }, svg);
+    const reqLabel = el('text', { x: req.x, y: req.y + req.r + 34, 'text-anchor': 'middle', 'font-family': 'var(--sans)', 'font-size': 20, fill: 'var(--ink)', opacity: 0 }, svg);
+    reqLabel.textContent = 'a request';
+
+    const tools = names.map((name, i) => {
+      const cy = cys[i];
+      const g = el('g', { opacity: 0 }, svg);
+      const rect = el('rect', { x: tool.x, y: cy - tool.h / 2, width: tool.w, height: tool.h, rx: 12, fill: 'var(--paper-2)', stroke: 'var(--rule)', 'stroke-width': 2 }, g);
+      const text = el('text', { x: tool.x + tool.w / 2 + 14, y: cy + 8, 'text-anchor': 'middle', 'font-family': 'var(--sans)', 'font-size': 22, fill: 'var(--ink)' }, g);
+      text.textContent = name;
+      // Check mark, two short lines as one path, drawn with a dash trick.
+      const d = `M ${tool.x + 18} ${cy - 2} L ${tool.x + 28} ${cy + 8} L ${tool.x + 48} ${cy - 12}`;
+      const check = el('path', { d, fill: 'none', stroke: 'var(--cobalt)', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': 44, 'stroke-dashoffset': 44 }, g);
+      return { rect, text, check, cy };
+    });
+
+    const outRect = el('rect', { x: out.x, y: out.y, width: out.w, height: out.h, rx: 14, fill: 'transparent', stroke: 'var(--rule)', 'stroke-width': 2, opacity: 0 }, svg);
+    const outFill = el('rect', { x: out.x, y: out.y, width: out.w, height: out.h, rx: 14, fill: 'var(--pass)', opacity: 0 }, svg);
+    const outText = el('text', { x: out.x + out.w / 2, y: out.y + out.h / 2 + 8, 'text-anchor': 'middle', 'font-family': 'var(--sans)', 'font-size': 22, fill: 'var(--ink)', opacity: 0 }, svg);
+    outText.textContent = 'test ride booked';
+
+    // Travelling cobalt dot.
+    const dot = el('circle', { cx: req.x, cy: req.y, r: 9, fill: 'var(--cobalt)', opacity: 0 }, svg);
+
+    // Waypoints: request, then each tool centre, then the right node's left edge (so the dot never covers its label).
+    const points: Array<[number, number]> = [[req.x, req.y], ...cys.map((cy) => [tool.x + tool.w / 2, cy] as [number, number]), [out.x + 12, out.y + out.h / 2]];
+
+    register('mcp', (p) => {
+      // Graph draws in over p 0 to 0.2.
+      lineEls.forEach(([line, len], i) => {
+        const t = ramp(p, (i / lineEls.length) * 0.12, 0.06 + (i / lineEls.length) * 0.12 + 0.08);
+        line.setAttribute('stroke-dasharray', String(len));
+        line.setAttribute('stroke-dashoffset', String(len * (1 - t)));
+      });
+      const nodeT = ramp(p, 0.04, 0.2);
+      reqCircle.setAttribute('opacity', String(nodeT));
+      reqLabel.setAttribute('opacity', String(nodeT));
+      const toolGroups = tools.map((n) => n.rect.parentNode as SVGGraphicsElement);
+      toolGroups.forEach((g, i) => {
+        const t = ramp(p, 0.02 + i * 0.03, 0.12 + i * 0.03);
+        g.setAttribute('opacity', String(t));
+      });
+      outRect.setAttribute('opacity', String(nodeT));
+      outText.setAttribute('opacity', String(nodeT));
+
+      // Dot travels request, search, stock, booking, calendar, right node; pausing at each.
+      const t0 = 0.2;
+      const slot = 0.6 / 5;
+      let seg = Math.min(4, Math.floor((p - t0) / slot));
+      seg = Math.max(-1, seg);
+      if (p < t0) {
+        dot.setAttribute('opacity', 0);
+      } else {
+        dot.setAttribute('opacity', 1);
+        const local = (p - t0) / slot - seg;
+        const moveT = Math.min(1, local / 0.7);
+        const [ax, ay] = points[seg];
+        const [bx, by] = points[seg + 1];
+        const e = easeInOut(moveT);
+        dot.setAttribute('cx', String(ax + (bx - ax) * e));
+        dot.setAttribute('cy', String(ay + (by - ay) * e));
+      }
+
+      // Visited nodes turn cobalt; their check marks draw in.
+      const arrivedAt = (i: number) => p >= t0 + i * slot + slot * 0.7;
+      reqCircle.setAttribute('stroke', p >= t0 ? 'var(--cobalt)' : 'var(--rule)');
+      tools.forEach((n, i) => {
+        const hit = arrivedAt(i);
+        n.rect.setAttribute('stroke', hit ? 'var(--cobalt)' : 'var(--rule)');
+        const ct = ramp(p, t0 + i * slot + slot * 0.7, t0 + i * slot + slot * 0.92);
+        n.check.setAttribute('stroke-dashoffset', String(44 * (1 - ct)));
+      });
+      const outHit = arrivedAt(4);
+      outRect.setAttribute('stroke', outHit ? 'var(--cobalt)' : 'var(--rule)');
+
+      // Right node completes: pale green fill, green text.
+      const done = ramp(p, 0.8, 0.9);
+      outFill.setAttribute('opacity', String(0.15 * done));
+      outText.setAttribute('fill', done > 0 ? 'var(--pass)' : 'var(--ink)');
+    });
+  }
+</script>

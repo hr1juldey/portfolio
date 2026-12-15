@@ -1,0 +1,54 @@
+{
+  "$ref": "#/definitions/research",
+  "definitions": {
+    "research": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "repo": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ongoing",
+            "released",
+            "parked"
+          ],
+          "default": "ongoing"
+        },
+        "excerpt": {
+          "type": "string",
+          "default": ""
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

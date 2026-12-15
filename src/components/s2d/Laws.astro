@@ -1,0 +1,56 @@
+---
+// Scene "laws". The picture lives in the SVG below and in the seek function. Keep the caption block as it is.
+---
+<div class="scene" data-scene="laws" data-h="220" style="height: 220vh">
+  <div class="scene-sticky">
+    <svg class="scene-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five rules of work appearing one by one">
+    </svg>
+    <div class="scene-line">
+      <h2 class="scene-title">How I work, and who I work well with.</h2>
+      <p class="scene-one">I work best in a small remote team, writing before meetings. Everything I ship gets a gate that can fail.</p>
+      <div class="scene-go">
+        <a href="https://github.com/hr1juldey">the upstream pull requests</a>
+        <span class="scene-count">Five upstream pull requests merged</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { register, ramp, easeOut, must, el } from '../../scripts/s2d';
+
+  const root = document.querySelector('[data-scene="laws"]');
+  if (root) {
+    const svg = must(root, 'svg.scene-svg');
+
+    const lines = [
+      'Every system I ship gets a gate that can fail',
+      'and a number that can be read.',
+      'When a run fails, I publish it with the date.',
+      'I work best in a small remote team, writing before meetings.',
+      'I draw the system before I build it.'
+    ];
+
+    // Five lines, large serif, stacked with 90 units of leading.
+    const els = lines.map((text, i) => {
+      const t = el('text', { x: 120, y: 170 + i * 90, 'font-family': 'var(--serif)', 'font-size': 40, fill: 'var(--ink)', opacity: 0 }, svg);
+      t.textContent = text;
+      return t;
+    });
+
+    // Thin cobalt rule under the first two lines, which are one sentence.
+    const rule = el('line', { x1: 120, y1: 296, x2: 120, y2: 296, stroke: 'var(--cobalt)', 'stroke-width': 3 }, svg);
+
+    register('laws', (p) => {
+      // Each line fades in and slides up 24 units, one after another, p 0.05 to 0.85.
+      els.forEach((t, i) => {
+        const r = easeOut(ramp(p, 0.05 + i * 0.16, 0.05 + i * 0.16 + 0.16));
+        t.setAttribute('opacity', String(r));
+        t.setAttribute('transform', `translate(0 ${24 * (1 - r)})`);
+      });
+      // The cobalt rule draws in from the left under the first two lines.
+      const rr = easeOut(ramp(p, 0.4, 0.55));
+      rule.setAttribute('x2', String(120 + 560 * rr));
+    });
+  }
+</script>
